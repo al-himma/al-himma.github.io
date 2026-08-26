@@ -1,12 +1,1324 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<title>سياسة الخصوصية — الهمة</title>
-<meta http-equiv="refresh" content="0; url=privacy.html">
-<link rel="canonical" href="privacy.html">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تطبيق الهمة — رفيقك اليومي للإنتاجية والعبادة والتطوير الذاتي</title>
+  <meta name="description" content="تطبيق الهمة السعودي يجمع يومك كله: روتينك، وردك وصلاتك، صحتك ووجباتك، مصاريفك، وألعاب شحذ الذهن مع المدرب سعود AI بخصوصية محلية 100%.">
+  <meta name="keywords" content="تطبيق الهمة, عادات, روتين, مصحف, صلاة, تمارين, مصاريف, ألعاب, أطفال, الذكاء الاصطناعي, سعود AI">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://al-himma.github.io/alhimmah-legal/landing.html">
+  <meta property="og:title" content="تطبيق الهمة — الهمة حتى القمة">
+  <meta property="og:description" content="منظومة يومك الشاملة: إنتاجية، طاعة وعبادة، صحة وتطوير في مكان واحد وبخصوصية تامة على جهازك.">
+  <meta property="og:image" content="https://al-himma.github.io/alhimmah-legal/logo.png">
+
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <style>
+    :root {
+      --bg: #f4f7f7;
+      --surface: #ffffff;
+      --heading: #122425;
+      --text: #2d3b3c;
+      --text-secondary: #5e7071;
+      --primary: #125556;
+      --primary-hover: #0c3e3f;
+      --primary-bg: #e5f1f1;
+      --primary-ink: #125556;
+      --border: #dbe4e4;
+      --shadow-card: 0 4px 16px rgba(18, 36, 37, 0.06);
+      --deep: #152627;
+      --deep-2: #1b3d3e;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1414;
+        --surface: #141f20;
+        --heading: #f0f6f6;
+        --text: #d2dede;
+        --text-secondary: #92a4a4;
+        --primary: #2fa19e;
+        --primary-hover: #3fc2bf;
+        --primary-bg: rgba(47, 161, 158, 0.16);
+        --primary-ink: #55d6d3;
+        --border: #223334;
+        --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+        --deep: #081010;
+        --deep-2: #102223;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, Tahoma, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* الترويسة العلوية */
+    .landing-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .landing-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .landing-nav-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      object-fit: contain;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .landing-nav-title {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--heading);
+      line-height: 1.1;
+    }
+
+    .landing-nav-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .landing-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .landing-btn-share {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .landing-btn-share:hover {
+      background: var(--primary-bg);
+      color: var(--primary-ink);
+      border-color: var(--primary);
+    }
+
+    .landing-btn-download-nav {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .landing-btn-download-nav:hover {
+      background: var(--primary-hover);
+    }
+
+    .landing-btn-download-nav:active {
+      transform: scale(0.96);
+    }
+
+    /* الهيرو الرئيسي */
+    .landing-hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 56px 20px 36px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .landing-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-bg);
+      color: var(--primary-ink);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .landing-hero-title {
+      font-size: clamp(2.1rem, 5.5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--heading);
+      margin: 0 0 20px;
+    }
+
+    .landing-title-highlight {
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .landing-hero-desc {
+      font-size: clamp(1.05rem, 2.8vw, 1.2rem);
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .landing-hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 38px;
+    }
+
+    .landing-hero-primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 18px rgba(18, 85, 86, 0.28);
+      transition: transform 0.15s ease, background 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .landing-hero-primary-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .landing-hero-primary-btn:active {
+      transform: scale(0.97);
+    }
+
+    .landing-hero-secondary-btn {
+      background: var(--surface);
+      color: var(--heading);
+      border: 1px solid var(--border);
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .landing-hero-secondary-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+      color: var(--primary-ink);
+    }
+
+    /* شريط الإحصائيات والأرقام */
+    .landing-stats-section {
+      max-width: 1000px;
+      margin: 10px auto 44px;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .landing-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .landing-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease;
+    }
+
+    .landing-stat-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .landing-stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-ink);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .landing-stat-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: 4px;
+    }
+
+    .landing-stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* استعراض الأركان والمميزات */
+    .landing-features-section {
+      max-width: 1080px;
+      margin: 50px auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .landing-section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .landing-section-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-ink);
+      background: var(--primary-bg);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .landing-section-title {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 900;
+      color: var(--heading);
+      margin: 0 0 10px;
+    }
+
+    .landing-section-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .landing-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .landing-feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      border-top: 4px solid var(--primary);
+    }
+
+    .landing-feature-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    .landing-feature-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .landing-feature-icon {
+      font-size: 2rem;
+    }
+
+    .landing-feature-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .landing-feature-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin: 0 0 8px;
+    }
+
+    .landing-feature-desc {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+      flex-grow: 1;
+    }
+
+    .landing-feature-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: auto;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary-ink);
+    }
+
+    /* قسم الخصوصية */
+    .landing-privacy-banner {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 28px 32px;
+      background: linear-gradient(135deg, var(--deep), var(--deep-2));
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .landing-privacy-icon {
+      font-size: 3rem;
+      flex-shrink: 0;
+    }
+
+    .landing-privacy-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+
+    .landing-privacy-desc {
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    /* قسم التحميل الرسمي */
+    .landing-download-section {
+      max-width: 760px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .landing-download-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .landing-download-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .landing-download-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--heading);
+      margin: 0 0 10px;
+    }
+
+    .landing-download-desc {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 28px;
+      line-height: 1.65;
+    }
+
+    /* رمز QR والمتاجر */
+    .app-qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .app-qr-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 6px;
+    }
+
+    .app-qr-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .app-qr-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .app-qr-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-qr-svg {
+      display: block;
+      border-radius: 8px;
+    }
+
+    .app-qr-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #152627;
+      margin-top: 12px;
+    }
+
+    .app-qr-sublabel {
+      font-size: 0.75rem;
+      color: #526364;
+      margin-top: 2px;
+    }
+
+    .app-store-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .store-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-family: inherit;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .store-badge-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .store-badge-btn.highlighted {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-bg);
+    }
+
+    .store-badge-icon {
+      font-size: 1.6rem;
+    }
+
+    .store-badge-text {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    .store-badge-sub {
+      font-size: 0.68rem;
+      opacity: 0.85;
+    }
+
+    .store-badge-main {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    /* تذييل الصفحة */
+    .landing-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 40px 20px 30px;
+      margin-top: 60px;
+    }
+
+    .landing-footer-top {
+      max-width: 1080px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .landing-footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--heading);
+    }
+
+    .landing-footer-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .landing-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .landing-footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .landing-footer-links a:hover {
+      color: var(--primary-ink);
+    }
+
+    .landing-footer-bottom {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .landing-footer-slogan {
+      font-weight: 700;
+      color: var(--primary-ink);
+    }
+
+    /* نافذة المعاينة التفاعلية */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--heading);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-tab {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .modal-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .modal-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .modal-card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-ink);
+      background: var(--primary-bg);
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .modal-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin: 0 0 10px;
+    }
+
+    .modal-card-desc {
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin: 0 0 16px;
+    }
+
+    .modal-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 50%;
+      transform: translateX(50%);
+      background: #152627;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 2000;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
-<p>جارٍ تحويلك إلى <a href="privacy.html">سياسة الخصوصية</a>.</p>
+
+  <!-- الترويسة العلوية -->
+  <header class="landing-nav">
+    <a href="#" class="landing-nav-brand">
+      <img src="logo.png" alt="شعار الهمة" class="landing-nav-logo">
+      <div>
+        <div class="landing-nav-title">الهمة</div>
+        <div class="landing-nav-sub">Al-Himmah</div>
+      </div>
+    </a>
+    <div class="landing-nav-actions">
+      <button class="landing-btn-share" onclick="shareApp()" aria-label="مشاركة رابط تطبيق الهمة">
+        📤 مشاركة
+      </button>
+      <a href="#download" class="landing-btn-download-nav">
+        تحميل التطبيق 📥
+      </a>
+    </div>
+  </header>
+
+  <!-- الهيرو الرئيسي -->
+  <section class="landing-hero">
+    <div class="landing-badge-pill">
+      <span>🏔️ منظومة يومك الشاملة: إنتاجية، طاعة وعبادة، صحة وتطوير</span>
+    </div>
+    <h1 class="landing-hero-title">
+      حياتك، عاداتك، وأهدافك...<br>
+      <span class="landing-title-highlight">بهمة ما تنكسر</span>
+    </h1>
+    <p class="landing-hero-desc">
+      «الهمة» تطبيق سعودي يجمع يومك كله: روتينك، طاعتك ووردك، صحتك ووجباتك، مصاريفك، وألعاب تشحذ ذهنك — مع المدرب سعود AI وكل بياناتك بجهازك بخصوصية تامة.
+    </p>
+
+    <div class="landing-hero-cta-group">
+      <a href="#download" class="landing-hero-primary-btn">
+        📱 تحميل التطبيق الآن
+      </a>
+      <button class="landing-hero-secondary-btn" onclick="openPreview(0)">
+        🔍 استكشف مميزات التطبيق
+      </button>
+    </div>
+  </section>
+
+  <!-- شريط الإحصائيات والأرقام -->
+  <section class="landing-stats-section">
+    <div class="landing-stats-grid">
+      <div class="landing-stat-card">
+        <div class="landing-stat-num">+50</div>
+        <div class="landing-stat-label">ميزة وأداة في تطبيق واحد</div>
+        <div class="landing-stat-sub">تغنيك عن عشرات التطبيقات</div>
+      </div>
+      <div class="landing-stat-card">
+        <div class="landing-stat-num">100%</div>
+        <div class="landing-stat-label">خصوصية محلية على جهازك</div>
+        <div class="landing-stat-sub">بياناتك ما تغادر جوالك</div>
+      </div>
+      <div class="landing-stat-card">
+        <div class="landing-stat-num">0</div>
+        <div class="landing-stat-label">إعلانات أو تعقب نهائيا</div>
+        <div class="landing-stat-sub">تركيز خالص على أهدافك</div>
+      </div>
+      <div class="landing-stat-card">
+        <div class="landing-stat-num">24/7</div>
+        <div class="landing-stat-label">المدرب سعود AI معك</div>
+        <div class="landing-stat-sub">توجيه وتحفيز على مدار الساعة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- استعراض الأركان والمميزات -->
+  <section id="features" class="landing-features-section">
+    <div class="landing-section-header">
+      <span class="landing-section-badge">✨ كل ما تحتاجه في مكان واحد</span>
+      <h2 class="landing-section-title">أركان ومميزات الهمة</h2>
+      <p class="landing-section-desc">صممنا كل ركن ليغطي جانبا أساسيا من حياتك ويومك من دون تشتت أو تعقيد</p>
+    </div>
+
+    <div class="landing-features-grid">
+      <!-- 1. الروتين -->
+      <div class="landing-feature-card" onclick="openPreview(0)">
+        <div class="landing-feature-head">
+          <span class="landing-feature-icon">🌅</span>
+          <span class="landing-feature-tag">إنتاجية</span>
+        </div>
+        <h3 class="landing-feature-title">الروتين والانضباط اليومي</h3>
+        <p class="landing-feature-desc">صمم روتين الصباح والمساء، ابنِ سلاسل التزام ما تنكسر، وقفل حصيلة يومك بنقاط فوز حقيقية.</p>
+        <span class="landing-feature-action">استكشف المزيد ›</span>
+      </div>
+
+      <!-- 2. الورد والقرآن -->
+      <div class="landing-feature-card" onclick="openPreview(1)">
+        <div class="landing-feature-head">
+          <span class="landing-feature-icon">📖</span>
+          <span class="landing-feature-tag">طاعة وعبادة</span>
+        </div>
+        <h3 class="landing-feature-title">الورد والقرآن الكريم</h3>
+        <p class="landing-feature-desc">مصحف نصي كامل بدون نت، تقويم الختمات الذكي، حساب دقائق التلاوة، مواقيت الصلاة، وبنك الأذكار والأدعية.</p>
+        <span class="landing-feature-action">استكشف المزيد ›</span>
+      </div>
+
+      <!-- 3. الصحة والرياضة -->
+      <div class="landing-feature-card" onclick="openPreview(2)">
+        <div class="landing-feature-head">
+          <span class="landing-feature-icon">🏃‍♂️</span>
+          <span class="landing-feature-tag">صحة ونشاط</span>
+        </div>
+        <h3 class="landing-feature-title">الصحة والرياضة والميزان</h3>
+        <p class="landing-feature-desc">كابتن التمارين الذكي، تصميم جدول تمارينك الخاص، تتبع شرب الماء، خطوات المشي وحرق السعرات، وسجل الوزن ومتابعة النوم.</p>
+        <span class="landing-feature-action">استكشف المزيد ›</span>
+      </div>
+
+      <!-- 4. المطبخ والوجبات -->
+      <div class="landing-feature-card" onclick="openPreview(3)">
+        <div class="landing-feature-head">
+          <span class="landing-feature-icon">🍳</span>
+          <span class="landing-feature-tag">أكل ومطبخ</span>
+        </div>
+        <h3 class="landing-feature-title">المطبخ والوجبات والتغذية</h3>
+        <p class="landing-feature-desc">مصمم الوجبات الذكي، جدول أكلات الأسبوع، وصفات الهمة مع مؤقت الطبخ التفاعلي، وقائمة مقاضي التسوق الذكية.</p>
+        <span class="landing-feature-action">استكشف المزيد ›</span>
+      </div>
+
+      <!-- 5. الألعاب والتحديات -->
+      <div class="landing-feature-card" onclick="openPreview(4)">
+        <div class="landing-feature-head">
+          <span class="landing-feature-icon">🎮</span>
+          <span class="landing-feature-tag">شحذ الذهن</span>
+        </div>
+        <h3 class="landing-feature-title">الألعاب والتحديات التراثية</h3>
+        <p class="landing-feature-desc">سلم الهمة التراثي، قافلة الهمة، الكلمات وحروف الهمة المبعثرة، وتحديات يومية تشحذ ذهنك وتكافئك بريالات همة.</p>
+        <span class="landing-feature-action">استكشف المزيد ›</span>
+      </div>
+
+      <!-- 6. عالم الأطفال -->
+      <div class="landing-feature-card" onclick="openPreview(5)">
+        <div class="landing-feature-head">
+          <span class="landing-feature-icon">👶</span>
+          <span class="landing-feature-tag">عالم الصغار</span>
+        </div>
+        <h3 class="landing-feature-title">عالم الأطفال وبراعم لينا</h3>
+        <p class="landing-feature-desc">واجهة مستقلة وممتعة للأطفال، مهام يومية تناسب أعمارهم، أذكار الصغار وقصص النوم، حصالة التوفير، وبوابة أمان للأهل.</p>
+        <span class="landing-feature-action">استكشف المزيد ›</span>
+      </div>
+
+      <!-- 7. المدرب سعود AI -->
+      <div class="landing-feature-card" onclick="openPreview(6)">
+        <div class="landing-feature-head">
+          <span class="landing-feature-icon">🤖</span>
+          <span class="landing-feature-tag">ذكاء اصطناعي</span>
+        </div>
+        <h3 class="landing-feature-title">المدرب سعود AI</h3>
+        <p class="landing-feature-desc">مستشارك وخويك الذكي بلهجة سعودية، يحلل أداءك الأسبوعي، يعالج التسويف، ويصمم لك خطط وجداول تناسب يومك.</p>
+        <span class="landing-feature-action">استكشف المزيد ›</span>
+      </div>
+
+      <!-- 8. المالية الذكية -->
+      <div class="landing-feature-card" onclick="openPreview(7)">
+        <div class="landing-feature-head">
+          <span class="landing-feature-icon">💰</span>
+          <span class="landing-feature-tag">مالية وادخار</span>
+        </div>
+        <h3 class="landing-feature-title">المالية وبنك الهمة</h3>
+        <p class="landing-feature-desc">تتبع المصاريف والميزانية الشهرية، حصالة الأهداف المالية، حاسبة قطة المصاريف والطلعات، ومكافآت ريالات الهمة.</p>
+        <span class="landing-feature-action">استكشف المزيد ›</span>
+      </div>
+
+      <!-- 9. طالب همة -->
+      <div class="landing-feature-card" onclick="openPreview(8)">
+        <div class="landing-feature-head">
+          <span class="landing-feature-icon">🎓</span>
+          <span class="landing-feature-tag">دراسة وتفوق</span>
+        </div>
+        <h3 class="landing-feature-title">طالب همة والمذاكرة</h3>
+        <p class="landing-feature-desc">حاسبة المعدل الفصلي والتراكمي بالساعات المعتمدة، متابعة المواد والواجبات، مؤقت بومودورو للتركيز، ومكتبة تلخيص الكتب.</p>
+        <span class="landing-feature-action">استكشف المزيد ›</span>
+      </div>
+
+      <!-- 10. المجلس وديوان الهمة -->
+      <div class="landing-feature-card" onclick="openPreview(9)">
+        <div class="landing-feature-head">
+          <span class="landing-feature-icon">🏛️</span>
+          <span class="landing-feature-tag">فخر وإنجاز</span>
+        </div>
+        <h3 class="landing-feature-title">المجلس وديوان الهمة</h3>
+        <p class="landing-feature-desc">منصة تتويج إنجازاتك، قصائد ديوان الهمة التحفيزية، شعلة الموقد النجدي، ومتحف أوسمتك الـ 24 لتوثيق كل خطوة لقمتك.</p>
+        <span class="landing-feature-action">استكشف المزيد ›</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الخصوصية والأمان الفائق -->
+  <section class="landing-privacy-banner">
+    <div class="landing-privacy-icon">🛡️</div>
+    <div class="landing-privacy-content">
+      <h3 class="landing-privacy-title">بياناتك ملكك وحدك — صفر تتبع</h3>
+      <p class="landing-privacy-desc">
+        يومياتك وصلاتك وصحتك ومصاريفك محفوظة على جهازك محليا بالكامل من دون إرسالها لأي خوادم خارجية أو إعلانات تشتتك.
+      </p>
+    </div>
+  </section>
+
+  <!-- قسم التحميل الرسمي والمتاجر -->
+  <section id="download" class="landing-download-section">
+    <div class="landing-download-card">
+      <img src="logo.png" alt="الهمة" class="landing-download-logo">
+      <h2 class="landing-download-title">جاهز لبدء رحلة التغيير؟</h2>
+      <p class="landing-download-desc">
+        حمل تطبيق «الهمة» اليوم على جوالك وابدأ في شحن طاقتك وبناء عاداتك خطوة بخطوة نحو القمة.
+      </p>
+
+      <div class="app-qr-container">
+        <div class="app-qr-tabs" role="tablist">
+          <button type="button" class="app-qr-tab active" id="tab-apple" onclick="switchStore('apple')">
+            <span>🍏</span>
+            <span>App Store</span>
+          </button>
+          <button type="button" class="app-qr-tab" id="tab-google" onclick="switchStore('google')">
+            <span>▶️</span>
+            <span>Google Play</span>
+          </button>
+        </div>
+
+        <div class="app-qr-box">
+          <div id="qr-container-apple">
+            <svg id="qr-apple" class="app-qr-svg" viewBox="0 0 39 39" width="190" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رمز الاستجابة السريعة لتحميل تطبيق الهمة"><rect width="100%" height="100%" fill="#ffffff" rx="2" /><rect x="1" y="1" width="1" height="1" fill="#152627" /><rect x="2" y="1" width="1" height="1" fill="#152627" /><rect x="3" y="1" width="1" height="1" fill="#152627" /><rect x="4" y="1" width="1" height="1" fill="#152627" /><rect x="5" y="1" width="1" height="1" fill="#152627" /><rect x="6" y="1" width="1" height="1" fill="#152627" /><rect x="7" y="1" width="1" height="1" fill="#152627" /><rect x="9" y="1" width="1" height="1" fill="#152627" /><rect x="11" y="1" width="1" height="1" fill="#152627" /><rect x="13" y="1" width="1" height="1" fill="#152627" /><rect x="14" y="1" width="1" height="1" fill="#152627" /><rect x="15" y="1" width="1" height="1" fill="#152627" /><rect x="17" y="1" width="1" height="1" fill="#152627" /><rect x="18" y="1" width="1" height="1" fill="#152627" /><rect x="21" y="1" width="1" height="1" fill="#152627" /><rect x="22" y="1" width="1" height="1" fill="#152627" /><rect x="24" y="1" width="1" height="1" fill="#152627" /><rect x="31" y="1" width="1" height="1" fill="#152627" /><rect x="32" y="1" width="1" height="1" fill="#152627" /><rect x="33" y="1" width="1" height="1" fill="#152627" /><rect x="34" y="1" width="1" height="1" fill="#152627" /><rect x="35" y="1" width="1" height="1" fill="#152627" /><rect x="36" y="1" width="1" height="1" fill="#152627" /><rect x="37" y="1" width="1" height="1" fill="#152627" /><rect x="1" y="2" width="1" height="1" fill="#152627" /><rect x="7" y="2" width="1" height="1" fill="#152627" /><rect x="9" y="2" width="1" height="1" fill="#152627" /><rect x="10" y="2" width="1" height="1" fill="#152627" /><rect x="15" y="2" width="1" height="1" fill="#152627" /><rect x="16" y="2" width="1" height="1" fill="#152627" /><rect x="22" y="2" width="1" height="1" fill="#152627" /><rect x="23" y="2" width="1" height="1" fill="#152627" /><rect x="24" y="2" width="1" height="1" fill="#152627" /><rect x="27" y="2" width="1" height="1" fill="#152627" /><rect x="28" y="2" width="1" height="1" fill="#152627" /><rect x="29" y="2" width="1" height="1" fill="#152627" /><rect x="31" y="2" width="1" height="1" fill="#152627" /><rect x="37" y="2" width="1" height="1" fill="#152627" /><rect x="1" y="3" width="1" height="1" fill="#152627" /><rect x="3" y="3" width="1" height="1" fill="#152627" /><rect x="4" y="3" width="1" height="1" fill="#152627" /><rect x="5" y="3" width="1" height="1" fill="#152627" /><rect x="7" y="3" width="1" height="1" fill="#152627" /><rect x="9" y="3" width="1" height="1" fill="#152627" /><rect x="11" y="3" width="1" height="1" fill="#152627" /><rect x="15" y="3" width="1" height="1" fill="#152627" /><rect x="17" y="3" width="1" height="1" fill="#152627" /><rect x="19" y="3" width="1" height="1" fill="#152627" /><rect x="20" y="3" width="1" height="1" fill="#152627" /><rect x="24" y="3" width="1" height="1" fill="#152627" /><rect x="28" y="3" width="1" height="1" fill="#152627" /><rect x="29" y="3" width="1" height="1" fill="#152627" /><rect x="31" y="3" width="1" height="1" fill="#152627" /><rect x="33" y="3" width="1" height="1" fill="#152627" /><rect x="34" y="3" width="1" height="1" fill="#152627" /><rect x="35" y="3" width="1" height="1" fill="#152627" /><rect x="37" y="3" width="1" height="1" fill="#152627" /><rect x="1" y="4" width="1" height="1" fill="#152627" /><rect x="3" y="4" width="1" height="1" fill="#152627" /><rect x="4" y="4" width="1" height="1" fill="#152627" /><rect x="5" y="4" width="1" height="1" fill="#152627" /><rect x="7" y="4" width="1" height="1" fill="#152627" /><rect x="10" y="4" width="1" height="1" fill="#152627" /><rect x="11" y="4" width="1" height="1" fill="#152627" /><rect x="14" y="4" width="1" height="1" fill="#152627" /><rect x="16" y="4" width="1" height="1" fill="#152627" /><rect x="21" y="4" width="1" height="1" fill="#152627" /><rect x="22" y="4" width="1" height="1" fill="#152627" /><rect x="25" y="4" width="1" height="1" fill="#152627" /><rect x="26" y="4" width="1" height="1" fill="#152627" /><rect x="28" y="4" width="1" height="1" fill="#152627" /><rect x="31" y="4" width="1" height="1" fill="#152627" /><rect x="33" y="4" width="1" height="1" fill="#152627" /><rect x="34" y="4" width="1" height="1" fill="#152627" /><rect x="35" y="4" width="1" height="1" fill="#152627" /><rect x="37" y="4" width="1" height="1" fill="#152627" /><rect x="1" y="5" width="1" height="1" fill="#152627" /><rect x="3" y="5" width="1" height="1" fill="#152627" /><rect x="4" y="5" width="1" height="1" fill="#152627" /><rect x="5" y="5" width="1" height="1" fill="#152627" /><rect x="7" y="5" width="1" height="1" fill="#152627" /><rect x="12" y="5" width="1" height="1" fill="#152627" /><rect x="13" y="5" width="1" height="1" fill="#152627" /><rect x="14" y="5" width="1" height="1" fill="#152627" /><rect x="15" y="5" width="1" height="1" fill="#152627" /><rect x="17" y="5" width="1" height="1" fill="#152627" /><rect x="20" y="5" width="1" height="1" fill="#152627" /><rect x="22" y="5" width="1" height="1" fill="#152627" /><rect x="24" y="5" width="1" height="1" fill="#152627" /><rect x="25" y="5" width="1" height="1" fill="#152627" /><rect x="27" y="5" width="1" height="1" fill="#152627" /><rect x="31" y="5" width="1" height="1" fill="#152627" /><rect x="33" y="5" width="1" height="1" fill="#152627" /><rect x="34" y="5" width="1" height="1" fill="#152627" /><rect x="35" y="5" width="1" height="1" fill="#152627" /><rect x="37" y="5" width="1" height="1" fill="#152627" /><rect x="1" y="6" width="1" height="1" fill="#152627" /><rect x="7" y="6" width="1" height="1" fill="#152627" /><rect x="9" y="6" width="1" height="1" fill="#152627" /><rect x="10" y="6" width="1" height="1" fill="#152627" /><rect x="11" y="6" width="1" height="1" fill="#152627" /><rect x="12" y="6" width="1" height="1" fill="#152627" /><rect x="16" y="6" width="1" height="1" fill="#152627" /><rect x="17" y="6" width="1" height="1" fill="#152627" /><rect x="18" y="6" width="1" height="1" fill="#152627" /><rect x="19" y="6" width="1" height="1" fill="#152627" /><rect x="22" y="6" width="1" height="1" fill="#152627" /><rect x="23" y="6" width="1" height="1" fill="#152627" /><rect x="24" y="6" width="1" height="1" fill="#152627" /><rect x="25" y="6" width="1" height="1" fill="#152627" /><rect x="28" y="6" width="1" height="1" fill="#152627" /><rect x="29" y="6" width="1" height="1" fill="#152627" /><rect x="31" y="6" width="1" height="1" fill="#152627" /><rect x="37" y="6" width="1" height="1" fill="#152627" /><rect x="1" y="7" width="1" height="1" fill="#152627" /><rect x="2" y="7" width="1" height="1" fill="#152627" /><rect x="3" y="7" width="1" height="1" fill="#152627" /><rect x="4" y="7" width="1" height="1" fill="#152627" /><rect x="5" y="7" width="1" height="1" fill="#152627" /><rect x="6" y="7" width="1" height="1" fill="#152627" /><rect x="7" y="7" width="1" height="1" fill="#152627" /><rect x="9" y="7" width="1" height="1" fill="#152627" /><rect x="11" y="7" width="1" height="1" fill="#152627" /><rect x="13" y="7" width="1" height="1" fill="#152627" /><rect x="15" y="7" width="1" height="1" fill="#152627" /><rect x="17" y="7" width="1" height="1" fill="#152627" /><rect x="19" y="7" width="1" height="1" fill="#152627" /><rect x="21" y="7" width="1" height="1" fill="#152627" /><rect x="23" y="7" width="1" height="1" fill="#152627" /><rect x="25" y="7" width="1" height="1" fill="#152627" /><rect x="27" y="7" width="1" height="1" fill="#152627" /><rect x="29" y="7" width="1" height="1" fill="#152627" /><rect x="31" y="7" width="1" height="1" fill="#152627" /><rect x="32" y="7" width="1" height="1" fill="#152627" /><rect x="33" y="7" width="1" height="1" fill="#152627" /><rect x="34" y="7" width="1" height="1" fill="#152627" /><rect x="35" y="7" width="1" height="1" fill="#152627" /><rect x="36" y="7" width="1" height="1" fill="#152627" /><rect x="37" y="7" width="1" height="1" fill="#152627" /><rect x="9" y="8" width="1" height="1" fill="#152627" /><rect x="10" y="8" width="1" height="1" fill="#152627" /><rect x="13" y="8" width="1" height="1" fill="#152627" /><rect x="20" y="8" width="1" height="1" fill="#152627" /><rect x="21" y="8" width="1" height="1" fill="#152627" /><rect x="27" y="8" width="1" height="1" fill="#152627" /><rect x="29" y="8" width="1" height="1" fill="#152627" /><rect x="3" y="9" width="1" height="1" fill="#152627" /><rect x="4" y="9" width="1" height="1" fill="#152627" /><rect x="5" y="9" width="1" height="1" fill="#152627" /><rect x="7" y="9" width="1" height="1" fill="#152627" /><rect x="9" y="9" width="1" height="1" fill="#152627" /><rect x="10" y="9" width="1" height="1" fill="#152627" /><rect x="11" y="9" width="1" height="1" fill="#152627" /><rect x="12" y="9" width="1" height="1" fill="#152627" /><rect x="16" y="9" width="1" height="1" fill="#152627" /><rect x="18" y="9" width="1" height="1" fill="#152627" /><rect x="22" y="9" width="1" height="1" fill="#152627" /><rect x="24" y="9" width="1" height="1" fill="#152627" /><rect x="25" y="9" width="1" height="1" fill="#152627" /><rect x="30" y="9" width="1" height="1" fill="#152627" /><rect x="31" y="9" width="1" height="1" fill="#152627" /><rect x="32" y="9" width="1" height="1" fill="#152627" /><rect x="35" y="9" width="1" height="1" fill="#152627" /><rect x="36" y="9" width="1" height="1" fill="#152627" /><rect x="37" y="9" width="1" height="1" fill="#152627" /><rect x="1" y="10" width="1" height="1" fill="#152627" /><rect x="4" y="10" width="1" height="1" fill="#152627" /><rect x="5" y="10" width="1" height="1" fill="#152627" /><rect x="8" y="10" width="1" height="1" fill="#152627" /><rect x="11" y="10" width="1" height="1" fill="#152627" /><rect x="15" y="10" width="1" height="1" fill="#152627" /><rect x="18" y="10" width="1" height="1" fill="#152627" /><rect x="20" y="10" width="1" height="1" fill="#152627" /><rect x="23" y="10" width="1" height="1" fill="#152627" /><rect x="25" y="10" width="1" height="1" fill="#152627" /><rect x="26" y="10" width="1" height="1" fill="#152627" /><rect x="27" y="10" width="1" height="1" fill="#152627" /><rect x="28" y="10" width="1" height="1" fill="#152627" /><rect x="29" y="10" width="1" height="1" fill="#152627" /><rect x="30" y="10" width="1" height="1" fill="#152627" /><rect x="34" y="10" width="1" height="1" fill="#152627" /><rect x="3" y="11" width="1" height="1" fill="#152627" /><rect x="4" y="11" width="1" height="1" fill="#152627" /><rect x="7" y="11" width="1" height="1" fill="#152627" /><rect x="9" y="11" width="1" height="1" fill="#152627" /><rect x="10" y="11" width="1" height="1" fill="#152627" /><rect x="11" y="11" width="1" height="1" fill="#152627" /><rect x="14" y="11" width="1" height="1" fill="#152627" /><rect x="16" y="11" width="1" height="1" fill="#152627" /><rect x="17" y="11" width="1" height="1" fill="#152627" /><rect x="18" y="11" width="1" height="1" fill="#152627" /><rect x="19" y="11" width="1" height="1" fill="#152627" /><rect x="23" y="11" width="1" height="1" fill="#152627" /><rect x="24" y="11" width="1" height="1" fill="#152627" /><rect x="26" y="11" width="1" height="1" fill="#152627" /><rect x="27" y="11" width="1" height="1" fill="#152627" /><rect x="31" y="11" width="1" height="1" fill="#152627" /><rect x="32" y="11" width="1" height="1" fill="#152627" /><rect x="33" y="11" width="1" height="1" fill="#152627" /><rect x="37" y="11" width="1" height="1" fill="#152627" /><rect x="1" y="12" width="1" height="1" fill="#152627" /><rect x="3" y="12" width="1" height="1" fill="#152627" /><rect x="5" y="12" width="1" height="1" fill="#152627" /><rect x="8" y="12" width="1" height="1" fill="#152627" /><rect x="9" y="12" width="1" height="1" fill="#152627" /><rect x="10" y="12" width="1" height="1" fill="#152627" /><rect x="13" y="12" width="1" height="1" fill="#152627" /><rect x="16" y="12" width="1" height="1" fill="#152627" /><rect x="17" y="12" width="1" height="1" fill="#152627" /><rect x="19" y="12" width="1" height="1" fill="#152627" /><rect x="21" y="12" width="1" height="1" fill="#152627" /><rect x="23" y="12" width="1" height="1" fill="#152627" /><rect x="24" y="12" width="1" height="1" fill="#152627" /><rect x="25" y="12" width="1" height="1" fill="#152627" /><rect x="27" y="12" width="1" height="1" fill="#152627" /><rect x="29" y="12" width="1" height="1" fill="#152627" /><rect x="31" y="12" width="1" height="1" fill="#152627" /><rect x="32" y="12" width="1" height="1" fill="#152627" /><rect x="34" y="12" width="1" height="1" fill="#152627" /><rect x="36" y="12" width="1" height="1" fill="#152627" /><rect x="37" y="12" width="1" height="1" fill="#152627" /><rect x="1" y="13" width="1" height="1" fill="#152627" /><rect x="6" y="13" width="1" height="1" fill="#152627" /><rect x="7" y="13" width="1" height="1" fill="#152627" /><rect x="10" y="13" width="1" height="1" fill="#152627" /><rect x="12" y="13" width="1" height="1" fill="#152627" /><rect x="13" y="13" width="1" height="1" fill="#152627" /><rect x="18" y="13" width="1" height="1" fill="#152627" /><rect x="21" y="13" width="1" height="1" fill="#152627" /><rect x="22" y="13" width="1" height="1" fill="#152627" /><rect x="24" y="13" width="1" height="1" fill="#152627" /><rect x="25" y="13" width="1" height="1" fill="#152627" /><rect x="26" y="13" width="1" height="1" fill="#152627" /><rect x="27" y="13" width="1" height="1" fill="#152627" /><rect x="30" y="13" width="1" height="1" fill="#152627" /><rect x="31" y="13" width="1" height="1" fill="#152627" /><rect x="32" y="13" width="1" height="1" fill="#152627" /><rect x="33" y="13" width="1" height="1" fill="#152627" /><rect x="35" y="13" width="1" height="1" fill="#152627" /><rect x="36" y="13" width="1" height="1" fill="#152627" /><rect x="1" y="14" width="1" height="1" fill="#152627" /><rect x="8" y="14" width="1" height="1" fill="#152627" /><rect x="9" y="14" width="1" height="1" fill="#152627" /><rect x="10" y="14" width="1" height="1" fill="#152627" /><rect x="11" y="14" width="1" height="1" fill="#152627" /><rect x="14" y="14" width="1" height="1" fill="#152627" /><rect x="15" y="14" width="1" height="1" fill="#152627" /><rect x="17" y="14" width="1" height="1" fill="#152627" /><rect x="18" y="14" width="1" height="1" fill="#152627" /><rect x="22" y="14" width="1" height="1" fill="#152627" /><rect x="23" y="14" width="1" height="1" fill="#152627" /><rect x="24" y="14" width="1" height="1" fill="#152627" /><rect x="25" y="14" width="1" height="1" fill="#152627" /><rect x="26" y="14" width="1" height="1" fill="#152627" /><rect x="29" y="14" width="1" height="1" fill="#152627" /><rect x="30" y="14" width="1" height="1" fill="#152627" /><rect x="32" y="14" width="1" height="1" fill="#152627" /><rect x="34" y="14" width="1" height="1" fill="#152627" /><rect x="35" y="14" width="1" height="1" fill="#152627" /><rect x="36" y="14" width="1" height="1" fill="#152627" /><rect x="2" y="15" width="1" height="1" fill="#152627" /><rect x="3" y="15" width="1" height="1" fill="#152627" /><rect x="4" y="15" width="1" height="1" fill="#152627" /><rect x="7" y="15" width="1" height="1" fill="#152627" /><rect x="8" y="15" width="1" height="1" fill="#152627" /><rect x="10" y="15" width="1" height="1" fill="#152627" /><rect x="11" y="15" width="1" height="1" fill="#152627" /><rect x="14" y="15" width="1" height="1" fill="#152627" /><rect x="15" y="15" width="1" height="1" fill="#152627" /><rect x="16" y="15" width="1" height="1" fill="#152627" /><rect x="17" y="15" width="1" height="1" fill="#152627" /><rect x="20" y="15" width="1" height="1" fill="#152627" /><rect x="26" y="15" width="1" height="1" fill="#152627" /><rect x="27" y="15" width="1" height="1" fill="#152627" /><rect x="28" y="15" width="1" height="1" fill="#152627" /><rect x="29" y="15" width="1" height="1" fill="#152627" /><rect x="31" y="15" width="1" height="1" fill="#152627" /><rect x="34" y="15" width="1" height="1" fill="#152627" /><rect x="36" y="15" width="1" height="1" fill="#152627" /><rect x="37" y="15" width="1" height="1" fill="#152627" /><rect x="2" y="16" width="1" height="1" fill="#152627" /><rect x="4" y="16" width="1" height="1" fill="#152627" /><rect x="6" y="16" width="1" height="1" fill="#152627" /><rect x="8" y="16" width="1" height="1" fill="#152627" /><rect x="10" y="16" width="1" height="1" fill="#152627" /><rect x="11" y="16" width="1" height="1" fill="#152627" /><rect x="14" y="16" width="1" height="1" fill="#152627" /><rect x="16" y="16" width="1" height="1" fill="#152627" /><rect x="17" y="16" width="1" height="1" fill="#152627" /><rect x="19" y="16" width="1" height="1" fill="#152627" /><rect x="20" y="16" width="1" height="1" fill="#152627" /><rect x="21" y="16" width="1" height="1" fill="#152627" /><rect x="24" y="16" width="1" height="1" fill="#152627" /><rect x="28" y="16" width="1" height="1" fill="#152627" /><rect x="31" y="16" width="1" height="1" fill="#152627" /><rect x="37" y="16" width="1" height="1" fill="#152627" /><rect x="3" y="17" width="1" height="1" fill="#152627" /><rect x="4" y="17" width="1" height="1" fill="#152627" /><rect x="5" y="17" width="1" height="1" fill="#152627" /><rect x="7" y="17" width="1" height="1" fill="#152627" /><rect x="9" y="17" width="1" height="1" fill="#152627" /><rect x="11" y="17" width="1" height="1" fill="#152627" /><rect x="12" y="17" width="1" height="1" fill="#152627" /><rect x="13" y="17" width="1" height="1" fill="#152627" /><rect x="14" y="17" width="1" height="1" fill="#152627" /><rect x="16" y="17" width="1" height="1" fill="#152627" /><rect x="17" y="17" width="1" height="1" fill="#152627" /><rect x="18" y="17" width="1" height="1" fill="#152627" /><rect x="19" y="17" width="1" height="1" fill="#152627" /><rect x="20" y="17" width="1" height="1" fill="#152627" /><rect x="22" y="17" width="1" height="1" fill="#152627" /><rect x="26" y="17" width="1" height="1" fill="#152627" /><rect x="27" y="17" width="1" height="1" fill="#152627" /><rect x="30" y="17" width="1" height="1" fill="#152627" /><rect x="31" y="17" width="1" height="1" fill="#152627" /><rect x="32" y="17" width="1" height="1" fill="#152627" /><rect x="33" y="17" width="1" height="1" fill="#152627" /><rect x="35" y="17" width="1" height="1" fill="#152627" /><rect x="37" y="17" width="1" height="1" fill="#152627" /><rect x="5" y="18" width="1" height="1" fill="#152627" /><rect x="6" y="18" width="1" height="1" fill="#152627" /><rect x="8" y="18" width="1" height="1" fill="#152627" /><rect x="9" y="18" width="1" height="1" fill="#152627" /><rect x="11" y="18" width="1" height="1" fill="#152627" /><rect x="12" y="18" width="1" height="1" fill="#152627" /><rect x="14" y="18" width="1" height="1" fill="#152627" /><rect x="15" y="18" width="1" height="1" fill="#152627" /><rect x="19" y="18" width="1" height="1" fill="#152627" /><rect x="20" y="18" width="1" height="1" fill="#152627" /><rect x="21" y="18" width="1" height="1" fill="#152627" /><rect x="23" y="18" width="1" height="1" fill="#152627" /><rect x="24" y="18" width="1" height="1" fill="#152627" /><rect x="29" y="18" width="1" height="1" fill="#152627" /><rect x="30" y="18" width="1" height="1" fill="#152627" /><rect x="32" y="18" width="1" height="1" fill="#152627" /><rect x="34" y="18" width="1" height="1" fill="#152627" /><rect x="4" y="19" width="1" height="1" fill="#152627" /><rect x="5" y="19" width="1" height="1" fill="#152627" /><rect x="7" y="19" width="1" height="1" fill="#152627" /><rect x="8" y="19" width="1" height="1" fill="#152627" /><rect x="9" y="19" width="1" height="1" fill="#152627" /><rect x="10" y="19" width="1" height="1" fill="#152627" /><rect x="12" y="19" width="1" height="1" fill="#152627" /><rect x="13" y="19" width="1" height="1" fill="#152627" /><rect x="14" y="19" width="1" height="1" fill="#152627" /><rect x="17" y="19" width="1" height="1" fill="#152627" /><rect x="21" y="19" width="1" height="1" fill="#152627" /><rect x="24" y="19" width="1" height="1" fill="#152627" /><rect x="26" y="19" width="1" height="1" fill="#152627" /><rect x="27" y="19" width="1" height="1" fill="#152627" /><rect x="28" y="19" width="1" height="1" fill="#152627" /><rect x="31" y="19" width="1" height="1" fill="#152627" /><rect x="32" y="19" width="1" height="1" fill="#152627" /><rect x="35" y="19" width="1" height="1" fill="#152627" /><rect x="36" y="19" width="1" height="1" fill="#152627" /><rect x="37" y="19" width="1" height="1" fill="#152627" /><rect x="5" y="20" width="1" height="1" fill="#152627" /><rect x="6" y="20" width="1" height="1" fill="#152627" /><rect x="9" y="20" width="1" height="1" fill="#152627" /><rect x="13" y="20" width="1" height="1" fill="#152627" /><rect x="16" y="20" width="1" height="1" fill="#152627" /><rect x="18" y="20" width="1" height="1" fill="#152627" /><rect x="21" y="20" width="1" height="1" fill="#152627" /><rect x="23" y="20" width="1" height="1" fill="#152627" /><rect x="24" y="20" width="1" height="1" fill="#152627" /><rect x="25" y="20" width="1" height="1" fill="#152627" /><rect x="28" y="20" width="1" height="1" fill="#152627" /><rect x="29" y="20" width="1" height="1" fill="#152627" /><rect x="31" y="20" width="1" height="1" fill="#152627" /><rect x="34" y="20" width="1" height="1" fill="#152627" /><rect x="36" y="20" width="1" height="1" fill="#152627" /><rect x="1" y="21" width="1" height="1" fill="#152627" /><rect x="2" y="21" width="1" height="1" fill="#152627" /><rect x="3" y="21" width="1" height="1" fill="#152627" /><rect x="4" y="21" width="1" height="1" fill="#152627" /><rect x="6" y="21" width="1" height="1" fill="#152627" /><rect x="7" y="21" width="1" height="1" fill="#152627" /><rect x="9" y="21" width="1" height="1" fill="#152627" /><rect x="11" y="21" width="1" height="1" fill="#152627" /><rect x="12" y="21" width="1" height="1" fill="#152627" /><rect x="13" y="21" width="1" height="1" fill="#152627" /><rect x="21" y="21" width="1" height="1" fill="#152627" /><rect x="22" y="21" width="1" height="1" fill="#152627" /><rect x="25" y="21" width="1" height="1" fill="#152627" /><rect x="26" y="21" width="1" height="1" fill="#152627" /><rect x="31" y="21" width="1" height="1" fill="#152627" /><rect x="32" y="21" width="1" height="1" fill="#152627" /><rect x="33" y="21" width="1" height="1" fill="#152627" /><rect x="34" y="21" width="1" height="1" fill="#152627" /><rect x="35" y="21" width="1" height="1" fill="#152627" /><rect x="36" y="21" width="1" height="1" fill="#152627" /><rect x="37" y="21" width="1" height="1" fill="#152627" /><rect x="2" y="22" width="1" height="1" fill="#152627" /><rect x="3" y="22" width="1" height="1" fill="#152627" /><rect x="4" y="22" width="1" height="1" fill="#152627" /><rect x="8" y="22" width="1" height="1" fill="#152627" /><rect x="9" y="22" width="1" height="1" fill="#152627" /><rect x="10" y="22" width="1" height="1" fill="#152627" /><rect x="13" y="22" width="1" height="1" fill="#152627" /><rect x="15" y="22" width="1" height="1" fill="#152627" /><rect x="17" y="22" width="1" height="1" fill="#152627" /><rect x="18" y="22" width="1" height="1" fill="#152627" /><rect x="20" y="22" width="1" height="1" fill="#152627" /><rect x="24" y="22" width="1" height="1" fill="#152627" /><rect x="25" y="22" width="1" height="1" fill="#152627" /><rect x="26" y="22" width="1" height="1" fill="#152627" /><rect x="27" y="22" width="1" height="1" fill="#152627" /><rect x="32" y="22" width="1" height="1" fill="#152627" /><rect x="35" y="22" width="1" height="1" fill="#152627" /><rect x="36" y="22" width="1" height="1" fill="#152627" /><rect x="2" y="23" width="1" height="1" fill="#152627" /><rect x="3" y="23" width="1" height="1" fill="#152627" /><rect x="5" y="23" width="1" height="1" fill="#152627" /><rect x="6" y="23" width="1" height="1" fill="#152627" /><rect x="7" y="23" width="1" height="1" fill="#152627" /><rect x="15" y="23" width="1" height="1" fill="#152627" /><rect x="17" y="23" width="1" height="1" fill="#152627" /><rect x="18" y="23" width="1" height="1" fill="#152627" /><rect x="20" y="23" width="1" height="1" fill="#152627" /><rect x="21" y="23" width="1" height="1" fill="#152627" /><rect x="23" y="23" width="1" height="1" fill="#152627" /><rect x="24" y="23" width="1" height="1" fill="#152627" /><rect x="25" y="23" width="1" height="1" fill="#152627" /><rect x="26" y="23" width="1" height="1" fill="#152627" /><rect x="27" y="23" width="1" height="1" fill="#152627" /><rect x="28" y="23" width="1" height="1" fill="#152627" /><rect x="35" y="23" width="1" height="1" fill="#152627" /><rect x="37" y="23" width="1" height="1" fill="#152627" /><rect x="1" y="24" width="1" height="1" fill="#152627" /><rect x="2" y="24" width="1" height="1" fill="#152627" /><rect x="4" y="24" width="1" height="1" fill="#152627" /><rect x="6" y="24" width="1" height="1" fill="#152627" /><rect x="9" y="24" width="1" height="1" fill="#152627" /><rect x="10" y="24" width="1" height="1" fill="#152627" /><rect x="11" y="24" width="1" height="1" fill="#152627" /><rect x="12" y="24" width="1" height="1" fill="#152627" /><rect x="13" y="24" width="1" height="1" fill="#152627" /><rect x="22" y="24" width="1" height="1" fill="#152627" /><rect x="24" y="24" width="1" height="1" fill="#152627" /><rect x="26" y="24" width="1" height="1" fill="#152627" /><rect x="31" y="24" width="1" height="1" fill="#152627" /><rect x="32" y="24" width="1" height="1" fill="#152627" /><rect x="37" y="24" width="1" height="1" fill="#152627" /><rect x="1" y="25" width="1" height="1" fill="#152627" /><rect x="2" y="25" width="1" height="1" fill="#152627" /><rect x="4" y="25" width="1" height="1" fill="#152627" /><rect x="6" y="25" width="1" height="1" fill="#152627" /><rect x="7" y="25" width="1" height="1" fill="#152627" /><rect x="11" y="25" width="1" height="1" fill="#152627" /><rect x="13" y="25" width="1" height="1" fill="#152627" /><rect x="14" y="25" width="1" height="1" fill="#152627" /><rect x="15" y="25" width="1" height="1" fill="#152627" /><rect x="17" y="25" width="1" height="1" fill="#152627" /><rect x="20" y="25" width="1" height="1" fill="#152627" /><rect x="24" y="25" width="1" height="1" fill="#152627" /><rect x="25" y="25" width="1" height="1" fill="#152627" /><rect x="27" y="25" width="1" height="1" fill="#152627" /><rect x="31" y="25" width="1" height="1" fill="#152627" /><rect x="32" y="25" width="1" height="1" fill="#152627" /><rect x="33" y="25" width="1" height="1" fill="#152627" /><rect x="34" y="25" width="1" height="1" fill="#152627" /><rect x="35" y="25" width="1" height="1" fill="#152627" /><rect x="1" y="26" width="1" height="1" fill="#152627" /><rect x="2" y="26" width="1" height="1" fill="#152627" /><rect x="4" y="26" width="1" height="1" fill="#152627" /><rect x="6" y="26" width="1" height="1" fill="#152627" /><rect x="8" y="26" width="1" height="1" fill="#152627" /><rect x="9" y="26" width="1" height="1" fill="#152627" /><rect x="10" y="26" width="1" height="1" fill="#152627" /><rect x="11" y="26" width="1" height="1" fill="#152627" /><rect x="12" y="26" width="1" height="1" fill="#152627" /><rect x="13" y="26" width="1" height="1" fill="#152627" /><rect x="14" y="26" width="1" height="1" fill="#152627" /><rect x="16" y="26" width="1" height="1" fill="#152627" /><rect x="18" y="26" width="1" height="1" fill="#152627" /><rect x="20" y="26" width="1" height="1" fill="#152627" /><rect x="22" y="26" width="1" height="1" fill="#152627" /><rect x="23" y="26" width="1" height="1" fill="#152627" /><rect x="28" y="26" width="1" height="1" fill="#152627" /><rect x="30" y="26" width="1" height="1" fill="#152627" /><rect x="1" y="27" width="1" height="1" fill="#152627" /><rect x="3" y="27" width="1" height="1" fill="#152627" /><rect x="5" y="27" width="1" height="1" fill="#152627" /><rect x="7" y="27" width="1" height="1" fill="#152627" /><rect x="10" y="27" width="1" height="1" fill="#152627" /><rect x="14" y="27" width="1" height="1" fill="#152627" /><rect x="18" y="27" width="1" height="1" fill="#152627" /><rect x="19" y="27" width="1" height="1" fill="#152627" /><rect x="21" y="27" width="1" height="1" fill="#152627" /><rect x="22" y="27" width="1" height="1" fill="#152627" /><rect x="24" y="27" width="1" height="1" fill="#152627" /><rect x="25" y="27" width="1" height="1" fill="#152627" /><rect x="28" y="27" width="1" height="1" fill="#152627" /><rect x="29" y="27" width="1" height="1" fill="#152627" /><rect x="31" y="27" width="1" height="1" fill="#152627" /><rect x="33" y="27" width="1" height="1" fill="#152627" /><rect x="34" y="27" width="1" height="1" fill="#152627" /><rect x="36" y="27" width="1" height="1" fill="#152627" /><rect x="37" y="27" width="1" height="1" fill="#152627" /><rect x="1" y="28" width="1" height="1" fill="#152627" /><rect x="3" y="28" width="1" height="1" fill="#152627" /><rect x="8" y="28" width="1" height="1" fill="#152627" /><rect x="9" y="28" width="1" height="1" fill="#152627" /><rect x="10" y="28" width="1" height="1" fill="#152627" /><rect x="12" y="28" width="1" height="1" fill="#152627" /><rect x="13" y="28" width="1" height="1" fill="#152627" /><rect x="18" y="28" width="1" height="1" fill="#152627" /><rect x="20" y="28" width="1" height="1" fill="#152627" /><rect x="22" y="28" width="1" height="1" fill="#152627" /><rect x="24" y="28" width="1" height="1" fill="#152627" /><rect x="27" y="28" width="1" height="1" fill="#152627" /><rect x="28" y="28" width="1" height="1" fill="#152627" /><rect x="30" y="28" width="1" height="1" fill="#152627" /><rect x="34" y="28" width="1" height="1" fill="#152627" /><rect x="36" y="28" width="1" height="1" fill="#152627" /><rect x="1" y="29" width="1" height="1" fill="#152627" /><rect x="4" y="29" width="1" height="1" fill="#152627" /><rect x="5" y="29" width="1" height="1" fill="#152627" /><rect x="6" y="29" width="1" height="1" fill="#152627" /><rect x="7" y="29" width="1" height="1" fill="#152627" /><rect x="14" y="29" width="1" height="1" fill="#152627" /><rect x="15" y="29" width="1" height="1" fill="#152627" /><rect x="17" y="29" width="1" height="1" fill="#152627" /><rect x="18" y="29" width="1" height="1" fill="#152627" /><rect x="19" y="29" width="1" height="1" fill="#152627" /><rect x="24" y="29" width="1" height="1" fill="#152627" /><rect x="26" y="29" width="1" height="1" fill="#152627" /><rect x="27" y="29" width="1" height="1" fill="#152627" /><rect x="28" y="29" width="1" height="1" fill="#152627" /><rect x="29" y="29" width="1" height="1" fill="#152627" /><rect x="30" y="29" width="1" height="1" fill="#152627" /><rect x="31" y="29" width="1" height="1" fill="#152627" /><rect x="32" y="29" width="1" height="1" fill="#152627" /><rect x="33" y="29" width="1" height="1" fill="#152627" /><rect x="35" y="29" width="1" height="1" fill="#152627" /><rect x="36" y="29" width="1" height="1" fill="#152627" /><rect x="9" y="30" width="1" height="1" fill="#152627" /><rect x="11" y="30" width="1" height="1" fill="#152627" /><rect x="13" y="30" width="1" height="1" fill="#152627" /><rect x="14" y="30" width="1" height="1" fill="#152627" /><rect x="15" y="30" width="1" height="1" fill="#152627" /><rect x="18" y="30" width="1" height="1" fill="#152627" /><rect x="19" y="30" width="1" height="1" fill="#152627" /><rect x="21" y="30" width="1" height="1" fill="#152627" /><rect x="24" y="30" width="1" height="1" fill="#152627" /><rect x="25" y="30" width="1" height="1" fill="#152627" /><rect x="27" y="30" width="1" height="1" fill="#152627" /><rect x="28" y="30" width="1" height="1" fill="#152627" /><rect x="29" y="30" width="1" height="1" fill="#152627" /><rect x="33" y="30" width="1" height="1" fill="#152627" /><rect x="36" y="30" width="1" height="1" fill="#152627" /><rect x="1" y="31" width="1" height="1" fill="#152627" /><rect x="2" y="31" width="1" height="1" fill="#152627" /><rect x="3" y="31" width="1" height="1" fill="#152627" /><rect x="4" y="31" width="1" height="1" fill="#152627" /><rect x="5" y="31" width="1" height="1" fill="#152627" /><rect x="6" y="31" width="1" height="1" fill="#152627" /><rect x="7" y="31" width="1" height="1" fill="#152627" /><rect x="11" y="31" width="1" height="1" fill="#152627" /><rect x="13" y="31" width="1" height="1" fill="#152627" /><rect x="15" y="31" width="1" height="1" fill="#152627" /><rect x="17" y="31" width="1" height="1" fill="#152627" /><rect x="18" y="31" width="1" height="1" fill="#152627" /><rect x="19" y="31" width="1" height="1" fill="#152627" /><rect x="22" y="31" width="1" height="1" fill="#152627" /><rect x="23" y="31" width="1" height="1" fill="#152627" /><rect x="25" y="31" width="1" height="1" fill="#152627" /><rect x="26" y="31" width="1" height="1" fill="#152627" /><rect x="29" y="31" width="1" height="1" fill="#152627" /><rect x="31" y="31" width="1" height="1" fill="#152627" /><rect x="33" y="31" width="1" height="1" fill="#152627" /><rect x="34" y="31" width="1" height="1" fill="#152627" /><rect x="36" y="31" width="1" height="1" fill="#152627" /><rect x="37" y="31" width="1" height="1" fill="#152627" /><rect x="1" y="32" width="1" height="1" fill="#152627" /><rect x="7" y="32" width="1" height="1" fill="#152627" /><rect x="11" y="32" width="1" height="1" fill="#152627" /><rect x="13" y="32" width="1" height="1" fill="#152627" /><rect x="14" y="32" width="1" height="1" fill="#152627" /><rect x="16" y="32" width="1" height="1" fill="#152627" /><rect x="18" y="32" width="1" height="1" fill="#152627" /><rect x="21" y="32" width="1" height="1" fill="#152627" /><rect x="22" y="32" width="1" height="1" fill="#152627" /><rect x="25" y="32" width="1" height="1" fill="#152627" /><rect x="27" y="32" width="1" height="1" fill="#152627" /><rect x="29" y="32" width="1" height="1" fill="#152627" /><rect x="33" y="32" width="1" height="1" fill="#152627" /><rect x="37" y="32" width="1" height="1" fill="#152627" /><rect x="1" y="33" width="1" height="1" fill="#152627" /><rect x="3" y="33" width="1" height="1" fill="#152627" /><rect x="4" y="33" width="1" height="1" fill="#152627" /><rect x="5" y="33" width="1" height="1" fill="#152627" /><rect x="7" y="33" width="1" height="1" fill="#152627" /><rect x="9" y="33" width="1" height="1" fill="#152627" /><rect x="11" y="33" width="1" height="1" fill="#152627" /><rect x="12" y="33" width="1" height="1" fill="#152627" /><rect x="15" y="33" width="1" height="1" fill="#152627" /><rect x="17" y="33" width="1" height="1" fill="#152627" /><rect x="18" y="33" width="1" height="1" fill="#152627" /><rect x="22" y="33" width="1" height="1" fill="#152627" /><rect x="23" y="33" width="1" height="1" fill="#152627" /><rect x="24" y="33" width="1" height="1" fill="#152627" /><rect x="26" y="33" width="1" height="1" fill="#152627" /><rect x="27" y="33" width="1" height="1" fill="#152627" /><rect x="28" y="33" width="1" height="1" fill="#152627" /><rect x="29" y="33" width="1" height="1" fill="#152627" /><rect x="30" y="33" width="1" height="1" fill="#152627" /><rect x="31" y="33" width="1" height="1" fill="#152627" /><rect x="32" y="33" width="1" height="1" fill="#152627" /><rect x="33" y="33" width="1" height="1" fill="#152627" /><rect x="35" y="33" width="1" height="1" fill="#152627" /><rect x="37" y="33" width="1" height="1" fill="#152627" /><rect x="1" y="34" width="1" height="1" fill="#152627" /><rect x="3" y="34" width="1" height="1" fill="#152627" /><rect x="4" y="34" width="1" height="1" fill="#152627" /><rect x="5" y="34" width="1" height="1" fill="#152627" /><rect x="7" y="34" width="1" height="1" fill="#152627" /><rect x="9" y="34" width="1" height="1" fill="#152627" /><rect x="10" y="34" width="1" height="1" fill="#152627" /><rect x="11" y="34" width="1" height="1" fill="#152627" /><rect x="16" y="34" width="1" height="1" fill="#152627" /><rect x="19" y="34" width="1" height="1" fill="#152627" /><rect x="20" y="34" width="1" height="1" fill="#152627" /><rect x="21" y="34" width="1" height="1" fill="#152627" /><rect x="22" y="34" width="1" height="1" fill="#152627" /><rect x="25" y="34" width="1" height="1" fill="#152627" /><rect x="29" y="34" width="1" height="1" fill="#152627" /><rect x="31" y="34" width="1" height="1" fill="#152627" /><rect x="32" y="34" width="1" height="1" fill="#152627" /><rect x="33" y="34" width="1" height="1" fill="#152627" /><rect x="35" y="34" width="1" height="1" fill="#152627" /><rect x="1" y="35" width="1" height="1" fill="#152627" /><rect x="3" y="35" width="1" height="1" fill="#152627" /><rect x="4" y="35" width="1" height="1" fill="#152627" /><rect x="5" y="35" width="1" height="1" fill="#152627" /><rect x="7" y="35" width="1" height="1" fill="#152627" /><rect x="9" y="35" width="1" height="1" fill="#152627" /><rect x="10" y="35" width="1" height="1" fill="#152627" /><rect x="12" y="35" width="1" height="1" fill="#152627" /><rect x="13" y="35" width="1" height="1" fill="#152627" /><rect x="14" y="35" width="1" height="1" fill="#152627" /><rect x="18" y="35" width="1" height="1" fill="#152627" /><rect x="19" y="35" width="1" height="1" fill="#152627" /><rect x="20" y="35" width="1" height="1" fill="#152627" /><rect x="26" y="35" width="1" height="1" fill="#152627" /><rect x="27" y="35" width="1" height="1" fill="#152627" /><rect x="29" y="35" width="1" height="1" fill="#152627" /><rect x="30" y="35" width="1" height="1" fill="#152627" /><rect x="32" y="35" width="1" height="1" fill="#152627" /><rect x="34" y="35" width="1" height="1" fill="#152627" /><rect x="35" y="35" width="1" height="1" fill="#152627" /><rect x="37" y="35" width="1" height="1" fill="#152627" /><rect x="1" y="36" width="1" height="1" fill="#152627" /><rect x="7" y="36" width="1" height="1" fill="#152627" /><rect x="11" y="36" width="1" height="1" fill="#152627" /><rect x="13" y="36" width="1" height="1" fill="#152627" /><rect x="14" y="36" width="1" height="1" fill="#152627" /><rect x="15" y="36" width="1" height="1" fill="#152627" /><rect x="16" y="36" width="1" height="1" fill="#152627" /><rect x="17" y="36" width="1" height="1" fill="#152627" /><rect x="19" y="36" width="1" height="1" fill="#152627" /><rect x="22" y="36" width="1" height="1" fill="#152627" /><rect x="23" y="36" width="1" height="1" fill="#152627" /><rect x="25" y="36" width="1" height="1" fill="#152627" /><rect x="27" y="36" width="1" height="1" fill="#152627" /><rect x="28" y="36" width="1" height="1" fill="#152627" /><rect x="29" y="36" width="1" height="1" fill="#152627" /><rect x="31" y="36" width="1" height="1" fill="#152627" /><rect x="32" y="36" width="1" height="1" fill="#152627" /><rect x="37" y="36" width="1" height="1" fill="#152627" /><rect x="1" y="37" width="1" height="1" fill="#152627" /><rect x="2" y="37" width="1" height="1" fill="#152627" /><rect x="3" y="37" width="1" height="1" fill="#152627" /><rect x="4" y="37" width="1" height="1" fill="#152627" /><rect x="5" y="37" width="1" height="1" fill="#152627" /><rect x="6" y="37" width="1" height="1" fill="#152627" /><rect x="7" y="37" width="1" height="1" fill="#152627" /><rect x="11" y="37" width="1" height="1" fill="#152627" /><rect x="13" y="37" width="1" height="1" fill="#152627" /><rect x="15" y="37" width="1" height="1" fill="#152627" /><rect x="17" y="37" width="1" height="1" fill="#152627" /><rect x="18" y="37" width="1" height="1" fill="#152627" /><rect x="20" y="37" width="1" height="1" fill="#152627" /><rect x="22" y="37" width="1" height="1" fill="#152627" /><rect x="26" y="37" width="1" height="1" fill="#152627" /><rect x="31" y="37" width="1" height="1" fill="#152627" /><rect x="34" y="37" width="1" height="1" fill="#152627" /><rect x="35" y="37" width="1" height="1" fill="#152627" /><rect x="36" y="37" width="1" height="1" fill="#152627" /><rect x="37" y="37" width="1" height="1" fill="#152627" /></svg>
+          </div>
+          <div id="qr-container-google" style="display: none;">
+            <svg id="qr-google" class="app-qr-svg" viewBox="0 0 47 47" width="190" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رمز الاستجابة السريعة لتحميل تطبيق الهمة"><rect width="100%" height="100%" fill="#ffffff" rx="2" /><rect x="1" y="1" width="1" height="1" fill="#152627" /><rect x="2" y="1" width="1" height="1" fill="#152627" /><rect x="3" y="1" width="1" height="1" fill="#152627" /><rect x="4" y="1" width="1" height="1" fill="#152627" /><rect x="5" y="1" width="1" height="1" fill="#152627" /><rect x="6" y="1" width="1" height="1" fill="#152627" /><rect x="7" y="1" width="1" height="1" fill="#152627" /><rect x="10" y="1" width="1" height="1" fill="#152627" /><rect x="12" y="1" width="1" height="1" fill="#152627" /><rect x="14" y="1" width="1" height="1" fill="#152627" /><rect x="19" y="1" width="1" height="1" fill="#152627" /><rect x="20" y="1" width="1" height="1" fill="#152627" /><rect x="23" y="1" width="1" height="1" fill="#152627" /><rect x="25" y="1" width="1" height="1" fill="#152627" /><rect x="27" y="1" width="1" height="1" fill="#152627" /><rect x="30" y="1" width="1" height="1" fill="#152627" /><rect x="31" y="1" width="1" height="1" fill="#152627" /><rect x="32" y="1" width="1" height="1" fill="#152627" /><rect x="34" y="1" width="1" height="1" fill="#152627" /><rect x="37" y="1" width="1" height="1" fill="#152627" /><rect x="39" y="1" width="1" height="1" fill="#152627" /><rect x="40" y="1" width="1" height="1" fill="#152627" /><rect x="41" y="1" width="1" height="1" fill="#152627" /><rect x="42" y="1" width="1" height="1" fill="#152627" /><rect x="43" y="1" width="1" height="1" fill="#152627" /><rect x="44" y="1" width="1" height="1" fill="#152627" /><rect x="45" y="1" width="1" height="1" fill="#152627" /><rect x="1" y="2" width="1" height="1" fill="#152627" /><rect x="7" y="2" width="1" height="1" fill="#152627" /><rect x="10" y="2" width="1" height="1" fill="#152627" /><rect x="11" y="2" width="1" height="1" fill="#152627" /><rect x="16" y="2" width="1" height="1" fill="#152627" /><rect x="19" y="2" width="1" height="1" fill="#152627" /><rect x="21" y="2" width="1" height="1" fill="#152627" /><rect x="25" y="2" width="1" height="1" fill="#152627" /><rect x="31" y="2" width="1" height="1" fill="#152627" /><rect x="33" y="2" width="1" height="1" fill="#152627" /><rect x="36" y="2" width="1" height="1" fill="#152627" /><rect x="39" y="2" width="1" height="1" fill="#152627" /><rect x="45" y="2" width="1" height="1" fill="#152627" /><rect x="1" y="3" width="1" height="1" fill="#152627" /><rect x="3" y="3" width="1" height="1" fill="#152627" /><rect x="4" y="3" width="1" height="1" fill="#152627" /><rect x="5" y="3" width="1" height="1" fill="#152627" /><rect x="7" y="3" width="1" height="1" fill="#152627" /><rect x="10" y="3" width="1" height="1" fill="#152627" /><rect x="14" y="3" width="1" height="1" fill="#152627" /><rect x="15" y="3" width="1" height="1" fill="#152627" /><rect x="17" y="3" width="1" height="1" fill="#152627" /><rect x="18" y="3" width="1" height="1" fill="#152627" /><rect x="19" y="3" width="1" height="1" fill="#152627" /><rect x="20" y="3" width="1" height="1" fill="#152627" /><rect x="24" y="3" width="1" height="1" fill="#152627" /><rect x="26" y="3" width="1" height="1" fill="#152627" /><rect x="28" y="3" width="1" height="1" fill="#152627" /><rect x="30" y="3" width="1" height="1" fill="#152627" /><rect x="31" y="3" width="1" height="1" fill="#152627" /><rect x="32" y="3" width="1" height="1" fill="#152627" /><rect x="36" y="3" width="1" height="1" fill="#152627" /><rect x="39" y="3" width="1" height="1" fill="#152627" /><rect x="41" y="3" width="1" height="1" fill="#152627" /><rect x="42" y="3" width="1" height="1" fill="#152627" /><rect x="43" y="3" width="1" height="1" fill="#152627" /><rect x="45" y="3" width="1" height="1" fill="#152627" /><rect x="1" y="4" width="1" height="1" fill="#152627" /><rect x="3" y="4" width="1" height="1" fill="#152627" /><rect x="4" y="4" width="1" height="1" fill="#152627" /><rect x="5" y="4" width="1" height="1" fill="#152627" /><rect x="7" y="4" width="1" height="1" fill="#152627" /><rect x="10" y="4" width="1" height="1" fill="#152627" /><rect x="11" y="4" width="1" height="1" fill="#152627" /><rect x="12" y="4" width="1" height="1" fill="#152627" /><rect x="14" y="4" width="1" height="1" fill="#152627" /><rect x="17" y="4" width="1" height="1" fill="#152627" /><rect x="18" y="4" width="1" height="1" fill="#152627" /><rect x="19" y="4" width="1" height="1" fill="#152627" /><rect x="20" y="4" width="1" height="1" fill="#152627" /><rect x="22" y="4" width="1" height="1" fill="#152627" /><rect x="28" y="4" width="1" height="1" fill="#152627" /><rect x="30" y="4" width="1" height="1" fill="#152627" /><rect x="34" y="4" width="1" height="1" fill="#152627" /><rect x="36" y="4" width="1" height="1" fill="#152627" /><rect x="37" y="4" width="1" height="1" fill="#152627" /><rect x="39" y="4" width="1" height="1" fill="#152627" /><rect x="41" y="4" width="1" height="1" fill="#152627" /><rect x="42" y="4" width="1" height="1" fill="#152627" /><rect x="43" y="4" width="1" height="1" fill="#152627" /><rect x="45" y="4" width="1" height="1" fill="#152627" /><rect x="1" y="5" width="1" height="1" fill="#152627" /><rect x="3" y="5" width="1" height="1" fill="#152627" /><rect x="4" y="5" width="1" height="1" fill="#152627" /><rect x="5" y="5" width="1" height="1" fill="#152627" /><rect x="7" y="5" width="1" height="1" fill="#152627" /><rect x="9" y="5" width="1" height="1" fill="#152627" /><rect x="11" y="5" width="1" height="1" fill="#152627" /><rect x="12" y="5" width="1" height="1" fill="#152627" /><rect x="14" y="5" width="1" height="1" fill="#152627" /><rect x="16" y="5" width="1" height="1" fill="#152627" /><rect x="17" y="5" width="1" height="1" fill="#152627" /><rect x="19" y="5" width="1" height="1" fill="#152627" /><rect x="21" y="5" width="1" height="1" fill="#152627" /><rect x="22" y="5" width="1" height="1" fill="#152627" /><rect x="23" y="5" width="1" height="1" fill="#152627" /><rect x="24" y="5" width="1" height="1" fill="#152627" /><rect x="25" y="5" width="1" height="1" fill="#152627" /><rect x="29" y="5" width="1" height="1" fill="#152627" /><rect x="33" y="5" width="1" height="1" fill="#152627" /><rect x="34" y="5" width="1" height="1" fill="#152627" /><rect x="35" y="5" width="1" height="1" fill="#152627" /><rect x="36" y="5" width="1" height="1" fill="#152627" /><rect x="37" y="5" width="1" height="1" fill="#152627" /><rect x="39" y="5" width="1" height="1" fill="#152627" /><rect x="41" y="5" width="1" height="1" fill="#152627" /><rect x="42" y="5" width="1" height="1" fill="#152627" /><rect x="43" y="5" width="1" height="1" fill="#152627" /><rect x="45" y="5" width="1" height="1" fill="#152627" /><rect x="1" y="6" width="1" height="1" fill="#152627" /><rect x="7" y="6" width="1" height="1" fill="#152627" /><rect x="12" y="6" width="1" height="1" fill="#152627" /><rect x="17" y="6" width="1" height="1" fill="#152627" /><rect x="18" y="6" width="1" height="1" fill="#152627" /><rect x="20" y="6" width="1" height="1" fill="#152627" /><rect x="21" y="6" width="1" height="1" fill="#152627" /><rect x="25" y="6" width="1" height="1" fill="#152627" /><rect x="26" y="6" width="1" height="1" fill="#152627" /><rect x="27" y="6" width="1" height="1" fill="#152627" /><rect x="29" y="6" width="1" height="1" fill="#152627" /><rect x="30" y="6" width="1" height="1" fill="#152627" /><rect x="31" y="6" width="1" height="1" fill="#152627" /><rect x="32" y="6" width="1" height="1" fill="#152627" /><rect x="39" y="6" width="1" height="1" fill="#152627" /><rect x="45" y="6" width="1" height="1" fill="#152627" /><rect x="1" y="7" width="1" height="1" fill="#152627" /><rect x="2" y="7" width="1" height="1" fill="#152627" /><rect x="3" y="7" width="1" height="1" fill="#152627" /><rect x="4" y="7" width="1" height="1" fill="#152627" /><rect x="5" y="7" width="1" height="1" fill="#152627" /><rect x="6" y="7" width="1" height="1" fill="#152627" /><rect x="7" y="7" width="1" height="1" fill="#152627" /><rect x="9" y="7" width="1" height="1" fill="#152627" /><rect x="11" y="7" width="1" height="1" fill="#152627" /><rect x="13" y="7" width="1" height="1" fill="#152627" /><rect x="15" y="7" width="1" height="1" fill="#152627" /><rect x="17" y="7" width="1" height="1" fill="#152627" /><rect x="19" y="7" width="1" height="1" fill="#152627" /><rect x="21" y="7" width="1" height="1" fill="#152627" /><rect x="23" y="7" width="1" height="1" fill="#152627" /><rect x="25" y="7" width="1" height="1" fill="#152627" /><rect x="27" y="7" width="1" height="1" fill="#152627" /><rect x="29" y="7" width="1" height="1" fill="#152627" /><rect x="31" y="7" width="1" height="1" fill="#152627" /><rect x="33" y="7" width="1" height="1" fill="#152627" /><rect x="35" y="7" width="1" height="1" fill="#152627" /><rect x="37" y="7" width="1" height="1" fill="#152627" /><rect x="39" y="7" width="1" height="1" fill="#152627" /><rect x="40" y="7" width="1" height="1" fill="#152627" /><rect x="41" y="7" width="1" height="1" fill="#152627" /><rect x="42" y="7" width="1" height="1" fill="#152627" /><rect x="43" y="7" width="1" height="1" fill="#152627" /><rect x="44" y="7" width="1" height="1" fill="#152627" /><rect x="45" y="7" width="1" height="1" fill="#152627" /><rect x="9" y="8" width="1" height="1" fill="#152627" /><rect x="10" y="8" width="1" height="1" fill="#152627" /><rect x="13" y="8" width="1" height="1" fill="#152627" /><rect x="16" y="8" width="1" height="1" fill="#152627" /><rect x="17" y="8" width="1" height="1" fill="#152627" /><rect x="19" y="8" width="1" height="1" fill="#152627" /><rect x="21" y="8" width="1" height="1" fill="#152627" /><rect x="25" y="8" width="1" height="1" fill="#152627" /><rect x="27" y="8" width="1" height="1" fill="#152627" /><rect x="29" y="8" width="1" height="1" fill="#152627" /><rect x="34" y="8" width="1" height="1" fill="#152627" /><rect x="35" y="8" width="1" height="1" fill="#152627" /><rect x="36" y="8" width="1" height="1" fill="#152627" /><rect x="37" y="8" width="1" height="1" fill="#152627" /><rect x="3" y="9" width="1" height="1" fill="#152627" /><rect x="4" y="9" width="1" height="1" fill="#152627" /><rect x="7" y="9" width="1" height="1" fill="#152627" /><rect x="8" y="9" width="1" height="1" fill="#152627" /><rect x="9" y="9" width="1" height="1" fill="#152627" /><rect x="11" y="9" width="1" height="1" fill="#152627" /><rect x="12" y="9" width="1" height="1" fill="#152627" /><rect x="16" y="9" width="1" height="1" fill="#152627" /><rect x="17" y="9" width="1" height="1" fill="#152627" /><rect x="18" y="9" width="1" height="1" fill="#152627" /><rect x="21" y="9" width="1" height="1" fill="#152627" /><rect x="22" y="9" width="1" height="1" fill="#152627" /><rect x="23" y="9" width="1" height="1" fill="#152627" /><rect x="24" y="9" width="1" height="1" fill="#152627" /><rect x="25" y="9" width="1" height="1" fill="#152627" /><rect x="28" y="9" width="1" height="1" fill="#152627" /><rect x="29" y="9" width="1" height="1" fill="#152627" /><rect x="30" y="9" width="1" height="1" fill="#152627" /><rect x="32" y="9" width="1" height="1" fill="#152627" /><rect x="34" y="9" width="1" height="1" fill="#152627" /><rect x="36" y="9" width="1" height="1" fill="#152627" /><rect x="37" y="9" width="1" height="1" fill="#152627" /><rect x="38" y="9" width="1" height="1" fill="#152627" /><rect x="39" y="9" width="1" height="1" fill="#152627" /><rect x="41" y="9" width="1" height="1" fill="#152627" /><rect x="1" y="10" width="1" height="1" fill="#152627" /><rect x="5" y="10" width="1" height="1" fill="#152627" /><rect x="9" y="10" width="1" height="1" fill="#152627" /><rect x="12" y="10" width="1" height="1" fill="#152627" /><rect x="13" y="10" width="1" height="1" fill="#152627" /><rect x="14" y="10" width="1" height="1" fill="#152627" /><rect x="16" y="10" width="1" height="1" fill="#152627" /><rect x="21" y="10" width="1" height="1" fill="#152627" /><rect x="23" y="10" width="1" height="1" fill="#152627" /><rect x="30" y="10" width="1" height="1" fill="#152627" /><rect x="31" y="10" width="1" height="1" fill="#152627" /><rect x="32" y="10" width="1" height="1" fill="#152627" /><rect x="34" y="10" width="1" height="1" fill="#152627" /><rect x="37" y="10" width="1" height="1" fill="#152627" /><rect x="38" y="10" width="1" height="1" fill="#152627" /><rect x="42" y="10" width="1" height="1" fill="#152627" /><rect x="45" y="10" width="1" height="1" fill="#152627" /><rect x="2" y="11" width="1" height="1" fill="#152627" /><rect x="3" y="11" width="1" height="1" fill="#152627" /><rect x="4" y="11" width="1" height="1" fill="#152627" /><rect x="6" y="11" width="1" height="1" fill="#152627" /><rect x="7" y="11" width="1" height="1" fill="#152627" /><rect x="8" y="11" width="1" height="1" fill="#152627" /><rect x="9" y="11" width="1" height="1" fill="#152627" /><rect x="10" y="11" width="1" height="1" fill="#152627" /><rect x="12" y="11" width="1" height="1" fill="#152627" /><rect x="13" y="11" width="1" height="1" fill="#152627" /><rect x="14" y="11" width="1" height="1" fill="#152627" /><rect x="16" y="11" width="1" height="1" fill="#152627" /><rect x="17" y="11" width="1" height="1" fill="#152627" /><rect x="18" y="11" width="1" height="1" fill="#152627" /><rect x="19" y="11" width="1" height="1" fill="#152627" /><rect x="20" y="11" width="1" height="1" fill="#152627" /><rect x="23" y="11" width="1" height="1" fill="#152627" /><rect x="24" y="11" width="1" height="1" fill="#152627" /><rect x="28" y="11" width="1" height="1" fill="#152627" /><rect x="31" y="11" width="1" height="1" fill="#152627" /><rect x="32" y="11" width="1" height="1" fill="#152627" /><rect x="35" y="11" width="1" height="1" fill="#152627" /><rect x="36" y="11" width="1" height="1" fill="#152627" /><rect x="40" y="11" width="1" height="1" fill="#152627" /><rect x="41" y="11" width="1" height="1" fill="#152627" /><rect x="42" y="11" width="1" height="1" fill="#152627" /><rect x="44" y="11" width="1" height="1" fill="#152627" /><rect x="45" y="11" width="1" height="1" fill="#152627" /><rect x="1" y="12" width="1" height="1" fill="#152627" /><rect x="3" y="12" width="1" height="1" fill="#152627" /><rect x="4" y="12" width="1" height="1" fill="#152627" /><rect x="8" y="12" width="1" height="1" fill="#152627" /><rect x="9" y="12" width="1" height="1" fill="#152627" /><rect x="10" y="12" width="1" height="1" fill="#152627" /><rect x="11" y="12" width="1" height="1" fill="#152627" /><rect x="16" y="12" width="1" height="1" fill="#152627" /><rect x="20" y="12" width="1" height="1" fill="#152627" /><rect x="21" y="12" width="1" height="1" fill="#152627" /><rect x="22" y="12" width="1" height="1" fill="#152627" /><rect x="23" y="12" width="1" height="1" fill="#152627" /><rect x="30" y="12" width="1" height="1" fill="#152627" /><rect x="31" y="12" width="1" height="1" fill="#152627" /><rect x="32" y="12" width="1" height="1" fill="#152627" /><rect x="33" y="12" width="1" height="1" fill="#152627" /><rect x="34" y="12" width="1" height="1" fill="#152627" /><rect x="36" y="12" width="1" height="1" fill="#152627" /><rect x="38" y="12" width="1" height="1" fill="#152627" /><rect x="40" y="12" width="1" height="1" fill="#152627" /><rect x="42" y="12" width="1" height="1" fill="#152627" /><rect x="1" y="13" width="1" height="1" fill="#152627" /><rect x="2" y="13" width="1" height="1" fill="#152627" /><rect x="4" y="13" width="1" height="1" fill="#152627" /><rect x="5" y="13" width="1" height="1" fill="#152627" /><rect x="6" y="13" width="1" height="1" fill="#152627" /><rect x="7" y="13" width="1" height="1" fill="#152627" /><rect x="10" y="13" width="1" height="1" fill="#152627" /><rect x="12" y="13" width="1" height="1" fill="#152627" /><rect x="14" y="13" width="1" height="1" fill="#152627" /><rect x="16" y="13" width="1" height="1" fill="#152627" /><rect x="18" y="13" width="1" height="1" fill="#152627" /><rect x="19" y="13" width="1" height="1" fill="#152627" /><rect x="21" y="13" width="1" height="1" fill="#152627" /><rect x="23" y="13" width="1" height="1" fill="#152627" /><rect x="24" y="13" width="1" height="1" fill="#152627" /><rect x="25" y="13" width="1" height="1" fill="#152627" /><rect x="27" y="13" width="1" height="1" fill="#152627" /><rect x="32" y="13" width="1" height="1" fill="#152627" /><rect x="34" y="13" width="1" height="1" fill="#152627" /><rect x="35" y="13" width="1" height="1" fill="#152627" /><rect x="36" y="13" width="1" height="1" fill="#152627" /><rect x="40" y="13" width="1" height="1" fill="#152627" /><rect x="1" y="14" width="1" height="1" fill="#152627" /><rect x="2" y="14" width="1" height="1" fill="#152627" /><rect x="5" y="14" width="1" height="1" fill="#152627" /><rect x="6" y="14" width="1" height="1" fill="#152627" /><rect x="8" y="14" width="1" height="1" fill="#152627" /><rect x="9" y="14" width="1" height="1" fill="#152627" /><rect x="13" y="14" width="1" height="1" fill="#152627" /><rect x="14" y="14" width="1" height="1" fill="#152627" /><rect x="15" y="14" width="1" height="1" fill="#152627" /><rect x="16" y="14" width="1" height="1" fill="#152627" /><rect x="17" y="14" width="1" height="1" fill="#152627" /><rect x="18" y="14" width="1" height="1" fill="#152627" /><rect x="19" y="14" width="1" height="1" fill="#152627" /><rect x="20" y="14" width="1" height="1" fill="#152627" /><rect x="22" y="14" width="1" height="1" fill="#152627" /><rect x="23" y="14" width="1" height="1" fill="#152627" /><rect x="26" y="14" width="1" height="1" fill="#152627" /><rect x="28" y="14" width="1" height="1" fill="#152627" /><rect x="29" y="14" width="1" height="1" fill="#152627" /><rect x="33" y="14" width="1" height="1" fill="#152627" /><rect x="34" y="14" width="1" height="1" fill="#152627" /><rect x="38" y="14" width="1" height="1" fill="#152627" /><rect x="39" y="14" width="1" height="1" fill="#152627" /><rect x="40" y="14" width="1" height="1" fill="#152627" /><rect x="41" y="14" width="1" height="1" fill="#152627" /><rect x="42" y="14" width="1" height="1" fill="#152627" /><rect x="43" y="14" width="1" height="1" fill="#152627" /><rect x="2" y="15" width="1" height="1" fill="#152627" /><rect x="4" y="15" width="1" height="1" fill="#152627" /><rect x="7" y="15" width="1" height="1" fill="#152627" /><rect x="8" y="15" width="1" height="1" fill="#152627" /><rect x="11" y="15" width="1" height="1" fill="#152627" /><rect x="12" y="15" width="1" height="1" fill="#152627" /><rect x="13" y="15" width="1" height="1" fill="#152627" /><rect x="15" y="15" width="1" height="1" fill="#152627" /><rect x="17" y="15" width="1" height="1" fill="#152627" /><rect x="19" y="15" width="1" height="1" fill="#152627" /><rect x="22" y="15" width="1" height="1" fill="#152627" /><rect x="25" y="15" width="1" height="1" fill="#152627" /><rect x="28" y="15" width="1" height="1" fill="#152627" /><rect x="31" y="15" width="1" height="1" fill="#152627" /><rect x="39" y="15" width="1" height="1" fill="#152627" /><rect x="41" y="15" width="1" height="1" fill="#152627" /><rect x="3" y="16" width="1" height="1" fill="#152627" /><rect x="4" y="16" width="1" height="1" fill="#152627" /><rect x="9" y="16" width="1" height="1" fill="#152627" /><rect x="12" y="16" width="1" height="1" fill="#152627" /><rect x="13" y="16" width="1" height="1" fill="#152627" /><rect x="17" y="16" width="1" height="1" fill="#152627" /><rect x="21" y="16" width="1" height="1" fill="#152627" /><rect x="22" y="16" width="1" height="1" fill="#152627" /><rect x="23" y="16" width="1" height="1" fill="#152627" /><rect x="26" y="16" width="1" height="1" fill="#152627" /><rect x="28" y="16" width="1" height="1" fill="#152627" /><rect x="29" y="16" width="1" height="1" fill="#152627" /><rect x="30" y="16" width="1" height="1" fill="#152627" /><rect x="33" y="16" width="1" height="1" fill="#152627" /><rect x="34" y="16" width="1" height="1" fill="#152627" /><rect x="37" y="16" width="1" height="1" fill="#152627" /><rect x="38" y="16" width="1" height="1" fill="#152627" /><rect x="40" y="16" width="1" height="1" fill="#152627" /><rect x="41" y="16" width="1" height="1" fill="#152627" /><rect x="42" y="16" width="1" height="1" fill="#152627" /><rect x="43" y="16" width="1" height="1" fill="#152627" /><rect x="1" y="17" width="1" height="1" fill="#152627" /><rect x="4" y="17" width="1" height="1" fill="#152627" /><rect x="6" y="17" width="1" height="1" fill="#152627" /><rect x="7" y="17" width="1" height="1" fill="#152627" /><rect x="14" y="17" width="1" height="1" fill="#152627" /><rect x="16" y="17" width="1" height="1" fill="#152627" /><rect x="17" y="17" width="1" height="1" fill="#152627" /><rect x="20" y="17" width="1" height="1" fill="#152627" /><rect x="22" y="17" width="1" height="1" fill="#152627" /><rect x="24" y="17" width="1" height="1" fill="#152627" /><rect x="25" y="17" width="1" height="1" fill="#152627" /><rect x="26" y="17" width="1" height="1" fill="#152627" /><rect x="30" y="17" width="1" height="1" fill="#152627" /><rect x="31" y="17" width="1" height="1" fill="#152627" /><rect x="33" y="17" width="1" height="1" fill="#152627" /><rect x="36" y="17" width="1" height="1" fill="#152627" /><rect x="37" y="17" width="1" height="1" fill="#152627" /><rect x="38" y="17" width="1" height="1" fill="#152627" /><rect x="43" y="17" width="1" height="1" fill="#152627" /><rect x="44" y="17" width="1" height="1" fill="#152627" /><rect x="45" y="17" width="1" height="1" fill="#152627" /><rect x="1" y="18" width="1" height="1" fill="#152627" /><rect x="3" y="18" width="1" height="1" fill="#152627" /><rect x="10" y="18" width="1" height="1" fill="#152627" /><rect x="17" y="18" width="1" height="1" fill="#152627" /><rect x="18" y="18" width="1" height="1" fill="#152627" /><rect x="20" y="18" width="1" height="1" fill="#152627" /><rect x="22" y="18" width="1" height="1" fill="#152627" /><rect x="24" y="18" width="1" height="1" fill="#152627" /><rect x="26" y="18" width="1" height="1" fill="#152627" /><rect x="27" y="18" width="1" height="1" fill="#152627" /><rect x="28" y="18" width="1" height="1" fill="#152627" /><rect x="29" y="18" width="1" height="1" fill="#152627" /><rect x="30" y="18" width="1" height="1" fill="#152627" /><rect x="31" y="18" width="1" height="1" fill="#152627" /><rect x="34" y="18" width="1" height="1" fill="#152627" /><rect x="35" y="18" width="1" height="1" fill="#152627" /><rect x="40" y="18" width="1" height="1" fill="#152627" /><rect x="41" y="18" width="1" height="1" fill="#152627" /><rect x="42" y="18" width="1" height="1" fill="#152627" /><rect x="44" y="18" width="1" height="1" fill="#152627" /><rect x="45" y="18" width="1" height="1" fill="#152627" /><rect x="1" y="19" width="1" height="1" fill="#152627" /><rect x="2" y="19" width="1" height="1" fill="#152627" /><rect x="3" y="19" width="1" height="1" fill="#152627" /><rect x="4" y="19" width="1" height="1" fill="#152627" /><rect x="5" y="19" width="1" height="1" fill="#152627" /><rect x="7" y="19" width="1" height="1" fill="#152627" /><rect x="9" y="19" width="1" height="1" fill="#152627" /><rect x="12" y="19" width="1" height="1" fill="#152627" /><rect x="13" y="19" width="1" height="1" fill="#152627" /><rect x="16" y="19" width="1" height="1" fill="#152627" /><rect x="17" y="19" width="1" height="1" fill="#152627" /><rect x="22" y="19" width="1" height="1" fill="#152627" /><rect x="26" y="19" width="1" height="1" fill="#152627" /><rect x="27" y="19" width="1" height="1" fill="#152627" /><rect x="28" y="19" width="1" height="1" fill="#152627" /><rect x="31" y="19" width="1" height="1" fill="#152627" /><rect x="32" y="19" width="1" height="1" fill="#152627" /><rect x="33" y="19" width="1" height="1" fill="#152627" /><rect x="35" y="19" width="1" height="1" fill="#152627" /><rect x="36" y="19" width="1" height="1" fill="#152627" /><rect x="37" y="19" width="1" height="1" fill="#152627" /><rect x="39" y="19" width="1" height="1" fill="#152627" /><rect x="42" y="19" width="1" height="1" fill="#152627" /><rect x="44" y="19" width="1" height="1" fill="#152627" /><rect x="6" y="20" width="1" height="1" fill="#152627" /><rect x="8" y="20" width="1" height="1" fill="#152627" /><rect x="9" y="20" width="1" height="1" fill="#152627" /><rect x="10" y="20" width="1" height="1" fill="#152627" /><rect x="13" y="20" width="1" height="1" fill="#152627" /><rect x="15" y="20" width="1" height="1" fill="#152627" /><rect x="16" y="20" width="1" height="1" fill="#152627" /><rect x="18" y="20" width="1" height="1" fill="#152627" /><rect x="21" y="20" width="1" height="1" fill="#152627" /><rect x="23" y="20" width="1" height="1" fill="#152627" /><rect x="24" y="20" width="1" height="1" fill="#152627" /><rect x="25" y="20" width="1" height="1" fill="#152627" /><rect x="27" y="20" width="1" height="1" fill="#152627" /><rect x="28" y="20" width="1" height="1" fill="#152627" /><rect x="29" y="20" width="1" height="1" fill="#152627" /><rect x="30" y="20" width="1" height="1" fill="#152627" /><rect x="34" y="20" width="1" height="1" fill="#152627" /><rect x="35" y="20" width="1" height="1" fill="#152627" /><rect x="38" y="20" width="1" height="1" fill="#152627" /><rect x="41" y="20" width="1" height="1" fill="#152627" /><rect x="3" y="21" width="1" height="1" fill="#152627" /><rect x="4" y="21" width="1" height="1" fill="#152627" /><rect x="5" y="21" width="1" height="1" fill="#152627" /><rect x="6" y="21" width="1" height="1" fill="#152627" /><rect x="7" y="21" width="1" height="1" fill="#152627" /><rect x="8" y="21" width="1" height="1" fill="#152627" /><rect x="9" y="21" width="1" height="1" fill="#152627" /><rect x="10" y="21" width="1" height="1" fill="#152627" /><rect x="13" y="21" width="1" height="1" fill="#152627" /><rect x="16" y="21" width="1" height="1" fill="#152627" /><rect x="17" y="21" width="1" height="1" fill="#152627" /><rect x="20" y="21" width="1" height="1" fill="#152627" /><rect x="21" y="21" width="1" height="1" fill="#152627" /><rect x="22" y="21" width="1" height="1" fill="#152627" /><rect x="23" y="21" width="1" height="1" fill="#152627" /><rect x="24" y="21" width="1" height="1" fill="#152627" /><rect x="25" y="21" width="1" height="1" fill="#152627" /><rect x="28" y="21" width="1" height="1" fill="#152627" /><rect x="29" y="21" width="1" height="1" fill="#152627" /><rect x="30" y="21" width="1" height="1" fill="#152627" /><rect x="34" y="21" width="1" height="1" fill="#152627" /><rect x="35" y="21" width="1" height="1" fill="#152627" /><rect x="37" y="21" width="1" height="1" fill="#152627" /><rect x="38" y="21" width="1" height="1" fill="#152627" /><rect x="39" y="21" width="1" height="1" fill="#152627" /><rect x="40" y="21" width="1" height="1" fill="#152627" /><rect x="41" y="21" width="1" height="1" fill="#152627" /><rect x="43" y="21" width="1" height="1" fill="#152627" /><rect x="45" y="21" width="1" height="1" fill="#152627" /><rect x="1" y="22" width="1" height="1" fill="#152627" /><rect x="2" y="22" width="1" height="1" fill="#152627" /><rect x="3" y="22" width="1" height="1" fill="#152627" /><rect x="4" y="22" width="1" height="1" fill="#152627" /><rect x="5" y="22" width="1" height="1" fill="#152627" /><rect x="9" y="22" width="1" height="1" fill="#152627" /><rect x="10" y="22" width="1" height="1" fill="#152627" /><rect x="17" y="22" width="1" height="1" fill="#152627" /><rect x="18" y="22" width="1" height="1" fill="#152627" /><rect x="21" y="22" width="1" height="1" fill="#152627" /><rect x="25" y="22" width="1" height="1" fill="#152627" /><rect x="27" y="22" width="1" height="1" fill="#152627" /><rect x="28" y="22" width="1" height="1" fill="#152627" /><rect x="31" y="22" width="1" height="1" fill="#152627" /><rect x="36" y="22" width="1" height="1" fill="#152627" /><rect x="37" y="22" width="1" height="1" fill="#152627" /><rect x="41" y="22" width="1" height="1" fill="#152627" /><rect x="42" y="22" width="1" height="1" fill="#152627" /><rect x="45" y="22" width="1" height="1" fill="#152627" /><rect x="3" y="23" width="1" height="1" fill="#152627" /><rect x="4" y="23" width="1" height="1" fill="#152627" /><rect x="5" y="23" width="1" height="1" fill="#152627" /><rect x="7" y="23" width="1" height="1" fill="#152627" /><rect x="9" y="23" width="1" height="1" fill="#152627" /><rect x="10" y="23" width="1" height="1" fill="#152627" /><rect x="13" y="23" width="1" height="1" fill="#152627" /><rect x="14" y="23" width="1" height="1" fill="#152627" /><rect x="16" y="23" width="1" height="1" fill="#152627" /><rect x="17" y="23" width="1" height="1" fill="#152627" /><rect x="18" y="23" width="1" height="1" fill="#152627" /><rect x="19" y="23" width="1" height="1" fill="#152627" /><rect x="20" y="23" width="1" height="1" fill="#152627" /><rect x="21" y="23" width="1" height="1" fill="#152627" /><rect x="23" y="23" width="1" height="1" fill="#152627" /><rect x="25" y="23" width="1" height="1" fill="#152627" /><rect x="26" y="23" width="1" height="1" fill="#152627" /><rect x="28" y="23" width="1" height="1" fill="#152627" /><rect x="32" y="23" width="1" height="1" fill="#152627" /><rect x="35" y="23" width="1" height="1" fill="#152627" /><rect x="36" y="23" width="1" height="1" fill="#152627" /><rect x="37" y="23" width="1" height="1" fill="#152627" /><rect x="39" y="23" width="1" height="1" fill="#152627" /><rect x="41" y="23" width="1" height="1" fill="#152627" /><rect x="43" y="23" width="1" height="1" fill="#152627" /><rect x="44" y="23" width="1" height="1" fill="#152627" /><rect x="45" y="23" width="1" height="1" fill="#152627" /><rect x="1" y="24" width="1" height="1" fill="#152627" /><rect x="4" y="24" width="1" height="1" fill="#152627" /><rect x="5" y="24" width="1" height="1" fill="#152627" /><rect x="9" y="24" width="1" height="1" fill="#152627" /><rect x="11" y="24" width="1" height="1" fill="#152627" /><rect x="12" y="24" width="1" height="1" fill="#152627" /><rect x="15" y="24" width="1" height="1" fill="#152627" /><rect x="17" y="24" width="1" height="1" fill="#152627" /><rect x="19" y="24" width="1" height="1" fill="#152627" /><rect x="20" y="24" width="1" height="1" fill="#152627" /><rect x="21" y="24" width="1" height="1" fill="#152627" /><rect x="25" y="24" width="1" height="1" fill="#152627" /><rect x="26" y="24" width="1" height="1" fill="#152627" /><rect x="27" y="24" width="1" height="1" fill="#152627" /><rect x="33" y="24" width="1" height="1" fill="#152627" /><rect x="34" y="24" width="1" height="1" fill="#152627" /><rect x="37" y="24" width="1" height="1" fill="#152627" /><rect x="41" y="24" width="1" height="1" fill="#152627" /><rect x="42" y="24" width="1" height="1" fill="#152627" /><rect x="44" y="24" width="1" height="1" fill="#152627" /><rect x="45" y="24" width="1" height="1" fill="#152627" /><rect x="1" y="25" width="1" height="1" fill="#152627" /><rect x="3" y="25" width="1" height="1" fill="#152627" /><rect x="5" y="25" width="1" height="1" fill="#152627" /><rect x="6" y="25" width="1" height="1" fill="#152627" /><rect x="7" y="25" width="1" height="1" fill="#152627" /><rect x="8" y="25" width="1" height="1" fill="#152627" /><rect x="9" y="25" width="1" height="1" fill="#152627" /><rect x="10" y="25" width="1" height="1" fill="#152627" /><rect x="11" y="25" width="1" height="1" fill="#152627" /><rect x="12" y="25" width="1" height="1" fill="#152627" /><rect x="13" y="25" width="1" height="1" fill="#152627" /><rect x="18" y="25" width="1" height="1" fill="#152627" /><rect x="19" y="25" width="1" height="1" fill="#152627" /><rect x="20" y="25" width="1" height="1" fill="#152627" /><rect x="21" y="25" width="1" height="1" fill="#152627" /><rect x="22" y="25" width="1" height="1" fill="#152627" /><rect x="23" y="25" width="1" height="1" fill="#152627" /><rect x="24" y="25" width="1" height="1" fill="#152627" /><rect x="25" y="25" width="1" height="1" fill="#152627" /><rect x="28" y="25" width="1" height="1" fill="#152627" /><rect x="30" y="25" width="1" height="1" fill="#152627" /><rect x="32" y="25" width="1" height="1" fill="#152627" /><rect x="34" y="25" width="1" height="1" fill="#152627" /><rect x="35" y="25" width="1" height="1" fill="#152627" /><rect x="37" y="25" width="1" height="1" fill="#152627" /><rect x="38" y="25" width="1" height="1" fill="#152627" /><rect x="39" y="25" width="1" height="1" fill="#152627" /><rect x="40" y="25" width="1" height="1" fill="#152627" /><rect x="41" y="25" width="1" height="1" fill="#152627" /><rect x="42" y="25" width="1" height="1" fill="#152627" /><rect x="44" y="25" width="1" height="1" fill="#152627" /><rect x="45" y="25" width="1" height="1" fill="#152627" /><rect x="1" y="26" width="1" height="1" fill="#152627" /><rect x="3" y="26" width="1" height="1" fill="#152627" /><rect x="5" y="26" width="1" height="1" fill="#152627" /><rect x="9" y="26" width="1" height="1" fill="#152627" /><rect x="13" y="26" width="1" height="1" fill="#152627" /><rect x="14" y="26" width="1" height="1" fill="#152627" /><rect x="15" y="26" width="1" height="1" fill="#152627" /><rect x="17" y="26" width="1" height="1" fill="#152627" /><rect x="18" y="26" width="1" height="1" fill="#152627" /><rect x="26" y="26" width="1" height="1" fill="#152627" /><rect x="27" y="26" width="1" height="1" fill="#152627" /><rect x="30" y="26" width="1" height="1" fill="#152627" /><rect x="31" y="26" width="1" height="1" fill="#152627" /><rect x="33" y="26" width="1" height="1" fill="#152627" /><rect x="34" y="26" width="1" height="1" fill="#152627" /><rect x="38" y="26" width="1" height="1" fill="#152627" /><rect x="40" y="26" width="1" height="1" fill="#152627" /><rect x="42" y="26" width="1" height="1" fill="#152627" /><rect x="43" y="26" width="1" height="1" fill="#152627" /><rect x="1" y="27" width="1" height="1" fill="#152627" /><rect x="2" y="27" width="1" height="1" fill="#152627" /><rect x="4" y="27" width="1" height="1" fill="#152627" /><rect x="5" y="27" width="1" height="1" fill="#152627" /><rect x="7" y="27" width="1" height="1" fill="#152627" /><rect x="10" y="27" width="1" height="1" fill="#152627" /><rect x="12" y="27" width="1" height="1" fill="#152627" /><rect x="16" y="27" width="1" height="1" fill="#152627" /><rect x="18" y="27" width="1" height="1" fill="#152627" /><rect x="19" y="27" width="1" height="1" fill="#152627" /><rect x="20" y="27" width="1" height="1" fill="#152627" /><rect x="22" y="27" width="1" height="1" fill="#152627" /><rect x="24" y="27" width="1" height="1" fill="#152627" /><rect x="25" y="27" width="1" height="1" fill="#152627" /><rect x="26" y="27" width="1" height="1" fill="#152627" /><rect x="27" y="27" width="1" height="1" fill="#152627" /><rect x="28" y="27" width="1" height="1" fill="#152627" /><rect x="29" y="27" width="1" height="1" fill="#152627" /><rect x="30" y="27" width="1" height="1" fill="#152627" /><rect x="31" y="27" width="1" height="1" fill="#152627" /><rect x="32" y="27" width="1" height="1" fill="#152627" /><rect x="36" y="27" width="1" height="1" fill="#152627" /><rect x="40" y="27" width="1" height="1" fill="#152627" /><rect x="42" y="27" width="1" height="1" fill="#152627" /><rect x="2" y="28" width="1" height="1" fill="#152627" /><rect x="3" y="28" width="1" height="1" fill="#152627" /><rect x="9" y="28" width="1" height="1" fill="#152627" /><rect x="10" y="28" width="1" height="1" fill="#152627" /><rect x="15" y="28" width="1" height="1" fill="#152627" /><rect x="17" y="28" width="1" height="1" fill="#152627" /><rect x="18" y="28" width="1" height="1" fill="#152627" /><rect x="19" y="28" width="1" height="1" fill="#152627" /><rect x="20" y="28" width="1" height="1" fill="#152627" /><rect x="21" y="28" width="1" height="1" fill="#152627" /><rect x="22" y="28" width="1" height="1" fill="#152627" /><rect x="23" y="28" width="1" height="1" fill="#152627" /><rect x="24" y="28" width="1" height="1" fill="#152627" /><rect x="25" y="28" width="1" height="1" fill="#152627" /><rect x="28" y="28" width="1" height="1" fill="#152627" /><rect x="33" y="28" width="1" height="1" fill="#152627" /><rect x="35" y="28" width="1" height="1" fill="#152627" /><rect x="36" y="28" width="1" height="1" fill="#152627" /><rect x="39" y="28" width="1" height="1" fill="#152627" /><rect x="41" y="28" width="1" height="1" fill="#152627" /><rect x="42" y="28" width="1" height="1" fill="#152627" /><rect x="43" y="28" width="1" height="1" fill="#152627" /><rect x="44" y="28" width="1" height="1" fill="#152627" /><rect x="4" y="29" width="1" height="1" fill="#152627" /><rect x="5" y="29" width="1" height="1" fill="#152627" /><rect x="6" y="29" width="1" height="1" fill="#152627" /><rect x="7" y="29" width="1" height="1" fill="#152627" /><rect x="8" y="29" width="1" height="1" fill="#152627" /><rect x="10" y="29" width="1" height="1" fill="#152627" /><rect x="13" y="29" width="1" height="1" fill="#152627" /><rect x="14" y="29" width="1" height="1" fill="#152627" /><rect x="15" y="29" width="1" height="1" fill="#152627" /><rect x="16" y="29" width="1" height="1" fill="#152627" /><rect x="19" y="29" width="1" height="1" fill="#152627" /><rect x="22" y="29" width="1" height="1" fill="#152627" /><rect x="23" y="29" width="1" height="1" fill="#152627" /><rect x="24" y="29" width="1" height="1" fill="#152627" /><rect x="25" y="29" width="1" height="1" fill="#152627" /><rect x="26" y="29" width="1" height="1" fill="#152627" /><rect x="30" y="29" width="1" height="1" fill="#152627" /><rect x="32" y="29" width="1" height="1" fill="#152627" /><rect x="33" y="29" width="1" height="1" fill="#152627" /><rect x="34" y="29" width="1" height="1" fill="#152627" /><rect x="35" y="29" width="1" height="1" fill="#152627" /><rect x="36" y="29" width="1" height="1" fill="#152627" /><rect x="37" y="29" width="1" height="1" fill="#152627" /><rect x="38" y="29" width="1" height="1" fill="#152627" /><rect x="40" y="29" width="1" height="1" fill="#152627" /><rect x="41" y="29" width="1" height="1" fill="#152627" /><rect x="42" y="29" width="1" height="1" fill="#152627" /><rect x="43" y="29" width="1" height="1" fill="#152627" /><rect x="45" y="29" width="1" height="1" fill="#152627" /><rect x="4" y="30" width="1" height="1" fill="#152627" /><rect x="5" y="30" width="1" height="1" fill="#152627" /><rect x="6" y="30" width="1" height="1" fill="#152627" /><rect x="8" y="30" width="1" height="1" fill="#152627" /><rect x="9" y="30" width="1" height="1" fill="#152627" /><rect x="10" y="30" width="1" height="1" fill="#152627" /><rect x="11" y="30" width="1" height="1" fill="#152627" /><rect x="12" y="30" width="1" height="1" fill="#152627" /><rect x="21" y="30" width="1" height="1" fill="#152627" /><rect x="22" y="30" width="1" height="1" fill="#152627" /><rect x="24" y="30" width="1" height="1" fill="#152627" /><rect x="27" y="30" width="1" height="1" fill="#152627" /><rect x="31" y="30" width="1" height="1" fill="#152627" /><rect x="33" y="30" width="1" height="1" fill="#152627" /><rect x="34" y="30" width="1" height="1" fill="#152627" /><rect x="35" y="30" width="1" height="1" fill="#152627" /><rect x="39" y="30" width="1" height="1" fill="#152627" /><rect x="40" y="30" width="1" height="1" fill="#152627" /><rect x="41" y="30" width="1" height="1" fill="#152627" /><rect x="43" y="30" width="1" height="1" fill="#152627" /><rect x="44" y="30" width="1" height="1" fill="#152627" /><rect x="45" y="30" width="1" height="1" fill="#152627" /><rect x="1" y="31" width="1" height="1" fill="#152627" /><rect x="2" y="31" width="1" height="1" fill="#152627" /><rect x="3" y="31" width="1" height="1" fill="#152627" /><rect x="6" y="31" width="1" height="1" fill="#152627" /><rect x="7" y="31" width="1" height="1" fill="#152627" /><rect x="10" y="31" width="1" height="1" fill="#152627" /><rect x="11" y="31" width="1" height="1" fill="#152627" /><rect x="14" y="31" width="1" height="1" fill="#152627" /><rect x="17" y="31" width="1" height="1" fill="#152627" /><rect x="22" y="31" width="1" height="1" fill="#152627" /><rect x="23" y="31" width="1" height="1" fill="#152627" /><rect x="25" y="31" width="1" height="1" fill="#152627" /><rect x="26" y="31" width="1" height="1" fill="#152627" /><rect x="27" y="31" width="1" height="1" fill="#152627" /><rect x="28" y="31" width="1" height="1" fill="#152627" /><rect x="32" y="31" width="1" height="1" fill="#152627" /><rect x="33" y="31" width="1" height="1" fill="#152627" /><rect x="35" y="31" width="1" height="1" fill="#152627" /><rect x="37" y="31" width="1" height="1" fill="#152627" /><rect x="38" y="31" width="1" height="1" fill="#152627" /><rect x="40" y="31" width="1" height="1" fill="#152627" /><rect x="43" y="31" width="1" height="1" fill="#152627" /><rect x="44" y="31" width="1" height="1" fill="#152627" /><rect x="1" y="32" width="1" height="1" fill="#152627" /><rect x="3" y="32" width="1" height="1" fill="#152627" /><rect x="5" y="32" width="1" height="1" fill="#152627" /><rect x="6" y="32" width="1" height="1" fill="#152627" /><rect x="9" y="32" width="1" height="1" fill="#152627" /><rect x="10" y="32" width="1" height="1" fill="#152627" /><rect x="17" y="32" width="1" height="1" fill="#152627" /><rect x="20" y="32" width="1" height="1" fill="#152627" /><rect x="21" y="32" width="1" height="1" fill="#152627" /><rect x="25" y="32" width="1" height="1" fill="#152627" /><rect x="28" y="32" width="1" height="1" fill="#152627" /><rect x="37" y="32" width="1" height="1" fill="#152627" /><rect x="40" y="32" width="1" height="1" fill="#152627" /><rect x="45" y="32" width="1" height="1" fill="#152627" /><rect x="1" y="33" width="1" height="1" fill="#152627" /><rect x="2" y="33" width="1" height="1" fill="#152627" /><rect x="6" y="33" width="1" height="1" fill="#152627" /><rect x="7" y="33" width="1" height="1" fill="#152627" /><rect x="11" y="33" width="1" height="1" fill="#152627" /><rect x="12" y="33" width="1" height="1" fill="#152627" /><rect x="14" y="33" width="1" height="1" fill="#152627" /><rect x="15" y="33" width="1" height="1" fill="#152627" /><rect x="19" y="33" width="1" height="1" fill="#152627" /><rect x="20" y="33" width="1" height="1" fill="#152627" /><rect x="21" y="33" width="1" height="1" fill="#152627" /><rect x="22" y="33" width="1" height="1" fill="#152627" /><rect x="26" y="33" width="1" height="1" fill="#152627" /><rect x="27" y="33" width="1" height="1" fill="#152627" /><rect x="28" y="33" width="1" height="1" fill="#152627" /><rect x="34" y="33" width="1" height="1" fill="#152627" /><rect x="37" y="33" width="1" height="1" fill="#152627" /><rect x="39" y="33" width="1" height="1" fill="#152627" /><rect x="43" y="33" width="1" height="1" fill="#152627" /><rect x="2" y="34" width="1" height="1" fill="#152627" /><rect x="3" y="34" width="1" height="1" fill="#152627" /><rect x="4" y="34" width="1" height="1" fill="#152627" /><rect x="8" y="34" width="1" height="1" fill="#152627" /><rect x="10" y="34" width="1" height="1" fill="#152627" /><rect x="14" y="34" width="1" height="1" fill="#152627" /><rect x="17" y="34" width="1" height="1" fill="#152627" /><rect x="18" y="34" width="1" height="1" fill="#152627" /><rect x="19" y="34" width="1" height="1" fill="#152627" /><rect x="20" y="34" width="1" height="1" fill="#152627" /><rect x="23" y="34" width="1" height="1" fill="#152627" /><rect x="29" y="34" width="1" height="1" fill="#152627" /><rect x="30" y="34" width="1" height="1" fill="#152627" /><rect x="31" y="34" width="1" height="1" fill="#152627" /><rect x="32" y="34" width="1" height="1" fill="#152627" /><rect x="33" y="34" width="1" height="1" fill="#152627" /><rect x="37" y="34" width="1" height="1" fill="#152627" /><rect x="38" y="34" width="1" height="1" fill="#152627" /><rect x="42" y="34" width="1" height="1" fill="#152627" /><rect x="43" y="34" width="1" height="1" fill="#152627" /><rect x="44" y="34" width="1" height="1" fill="#152627" /><rect x="45" y="34" width="1" height="1" fill="#152627" /><rect x="5" y="35" width="1" height="1" fill="#152627" /><rect x="7" y="35" width="1" height="1" fill="#152627" /><rect x="9" y="35" width="1" height="1" fill="#152627" /><rect x="11" y="35" width="1" height="1" fill="#152627" /><rect x="15" y="35" width="1" height="1" fill="#152627" /><rect x="17" y="35" width="1" height="1" fill="#152627" /><rect x="20" y="35" width="1" height="1" fill="#152627" /><rect x="23" y="35" width="1" height="1" fill="#152627" /><rect x="24" y="35" width="1" height="1" fill="#152627" /><rect x="25" y="35" width="1" height="1" fill="#152627" /><rect x="26" y="35" width="1" height="1" fill="#152627" /><rect x="27" y="35" width="1" height="1" fill="#152627" /><rect x="28" y="35" width="1" height="1" fill="#152627" /><rect x="29" y="35" width="1" height="1" fill="#152627" /><rect x="31" y="35" width="1" height="1" fill="#152627" /><rect x="32" y="35" width="1" height="1" fill="#152627" /><rect x="35" y="35" width="1" height="1" fill="#152627" /><rect x="37" y="35" width="1" height="1" fill="#152627" /><rect x="38" y="35" width="1" height="1" fill="#152627" /><rect x="39" y="35" width="1" height="1" fill="#152627" /><rect x="40" y="35" width="1" height="1" fill="#152627" /><rect x="42" y="35" width="1" height="1" fill="#152627" /><rect x="44" y="35" width="1" height="1" fill="#152627" /><rect x="45" y="35" width="1" height="1" fill="#152627" /><rect x="2" y="36" width="1" height="1" fill="#152627" /><rect x="3" y="36" width="1" height="1" fill="#152627" /><rect x="4" y="36" width="1" height="1" fill="#152627" /><rect x="5" y="36" width="1" height="1" fill="#152627" /><rect x="10" y="36" width="1" height="1" fill="#152627" /><rect x="12" y="36" width="1" height="1" fill="#152627" /><rect x="14" y="36" width="1" height="1" fill="#152627" /><rect x="15" y="36" width="1" height="1" fill="#152627" /><rect x="18" y="36" width="1" height="1" fill="#152627" /><rect x="25" y="36" width="1" height="1" fill="#152627" /><rect x="26" y="36" width="1" height="1" fill="#152627" /><rect x="28" y="36" width="1" height="1" fill="#152627" /><rect x="29" y="36" width="1" height="1" fill="#152627" /><rect x="30" y="36" width="1" height="1" fill="#152627" /><rect x="31" y="36" width="1" height="1" fill="#152627" /><rect x="32" y="36" width="1" height="1" fill="#152627" /><rect x="33" y="36" width="1" height="1" fill="#152627" /><rect x="35" y="36" width="1" height="1" fill="#152627" /><rect x="36" y="36" width="1" height="1" fill="#152627" /><rect x="37" y="36" width="1" height="1" fill="#152627" /><rect x="38" y="36" width="1" height="1" fill="#152627" /><rect x="39" y="36" width="1" height="1" fill="#152627" /><rect x="42" y="36" width="1" height="1" fill="#152627" /><rect x="45" y="36" width="1" height="1" fill="#152627" /><rect x="1" y="37" width="1" height="1" fill="#152627" /><rect x="4" y="37" width="1" height="1" fill="#152627" /><rect x="5" y="37" width="1" height="1" fill="#152627" /><rect x="7" y="37" width="1" height="1" fill="#152627" /><rect x="9" y="37" width="1" height="1" fill="#152627" /><rect x="10" y="37" width="1" height="1" fill="#152627" /><rect x="11" y="37" width="1" height="1" fill="#152627" /><rect x="12" y="37" width="1" height="1" fill="#152627" /><rect x="15" y="37" width="1" height="1" fill="#152627" /><rect x="17" y="37" width="1" height="1" fill="#152627" /><rect x="18" y="37" width="1" height="1" fill="#152627" /><rect x="19" y="37" width="1" height="1" fill="#152627" /><rect x="21" y="37" width="1" height="1" fill="#152627" /><rect x="22" y="37" width="1" height="1" fill="#152627" /><rect x="23" y="37" width="1" height="1" fill="#152627" /><rect x="24" y="37" width="1" height="1" fill="#152627" /><rect x="25" y="37" width="1" height="1" fill="#152627" /><rect x="26" y="37" width="1" height="1" fill="#152627" /><rect x="27" y="37" width="1" height="1" fill="#152627" /><rect x="31" y="37" width="1" height="1" fill="#152627" /><rect x="32" y="37" width="1" height="1" fill="#152627" /><rect x="35" y="37" width="1" height="1" fill="#152627" /><rect x="37" y="37" width="1" height="1" fill="#152627" /><rect x="38" y="37" width="1" height="1" fill="#152627" /><rect x="39" y="37" width="1" height="1" fill="#152627" /><rect x="40" y="37" width="1" height="1" fill="#152627" /><rect x="41" y="37" width="1" height="1" fill="#152627" /><rect x="42" y="37" width="1" height="1" fill="#152627" /><rect x="9" y="38" width="1" height="1" fill="#152627" /><rect x="12" y="38" width="1" height="1" fill="#152627" /><rect x="14" y="38" width="1" height="1" fill="#152627" /><rect x="20" y="38" width="1" height="1" fill="#152627" /><rect x="21" y="38" width="1" height="1" fill="#152627" /><rect x="25" y="38" width="1" height="1" fill="#152627" /><rect x="26" y="38" width="1" height="1" fill="#152627" /><rect x="27" y="38" width="1" height="1" fill="#152627" /><rect x="29" y="38" width="1" height="1" fill="#152627" /><rect x="31" y="38" width="1" height="1" fill="#152627" /><rect x="32" y="38" width="1" height="1" fill="#152627" /><rect x="37" y="38" width="1" height="1" fill="#152627" /><rect x="41" y="38" width="1" height="1" fill="#152627" /><rect x="43" y="38" width="1" height="1" fill="#152627" /><rect x="1" y="39" width="1" height="1" fill="#152627" /><rect x="2" y="39" width="1" height="1" fill="#152627" /><rect x="3" y="39" width="1" height="1" fill="#152627" /><rect x="4" y="39" width="1" height="1" fill="#152627" /><rect x="5" y="39" width="1" height="1" fill="#152627" /><rect x="6" y="39" width="1" height="1" fill="#152627" /><rect x="7" y="39" width="1" height="1" fill="#152627" /><rect x="9" y="39" width="1" height="1" fill="#152627" /><rect x="12" y="39" width="1" height="1" fill="#152627" /><rect x="13" y="39" width="1" height="1" fill="#152627" /><rect x="16" y="39" width="1" height="1" fill="#152627" /><rect x="17" y="39" width="1" height="1" fill="#152627" /><rect x="18" y="39" width="1" height="1" fill="#152627" /><rect x="19" y="39" width="1" height="1" fill="#152627" /><rect x="21" y="39" width="1" height="1" fill="#152627" /><rect x="23" y="39" width="1" height="1" fill="#152627" /><rect x="25" y="39" width="1" height="1" fill="#152627" /><rect x="26" y="39" width="1" height="1" fill="#152627" /><rect x="27" y="39" width="1" height="1" fill="#152627" /><rect x="28" y="39" width="1" height="1" fill="#152627" /><rect x="33" y="39" width="1" height="1" fill="#152627" /><rect x="37" y="39" width="1" height="1" fill="#152627" /><rect x="39" y="39" width="1" height="1" fill="#152627" /><rect x="41" y="39" width="1" height="1" fill="#152627" /><rect x="42" y="39" width="1" height="1" fill="#152627" /><rect x="43" y="39" width="1" height="1" fill="#152627" /><rect x="44" y="39" width="1" height="1" fill="#152627" /><rect x="1" y="40" width="1" height="1" fill="#152627" /><rect x="7" y="40" width="1" height="1" fill="#152627" /><rect x="11" y="40" width="1" height="1" fill="#152627" /><rect x="21" y="40" width="1" height="1" fill="#152627" /><rect x="25" y="40" width="1" height="1" fill="#152627" /><rect x="28" y="40" width="1" height="1" fill="#152627" /><rect x="29" y="40" width="1" height="1" fill="#152627" /><rect x="30" y="40" width="1" height="1" fill="#152627" /><rect x="31" y="40" width="1" height="1" fill="#152627" /><rect x="33" y="40" width="1" height="1" fill="#152627" /><rect x="34" y="40" width="1" height="1" fill="#152627" /><rect x="37" y="40" width="1" height="1" fill="#152627" /><rect x="41" y="40" width="1" height="1" fill="#152627" /><rect x="42" y="40" width="1" height="1" fill="#152627" /><rect x="43" y="40" width="1" height="1" fill="#152627" /><rect x="44" y="40" width="1" height="1" fill="#152627" /><rect x="1" y="41" width="1" height="1" fill="#152627" /><rect x="3" y="41" width="1" height="1" fill="#152627" /><rect x="4" y="41" width="1" height="1" fill="#152627" /><rect x="5" y="41" width="1" height="1" fill="#152627" /><rect x="7" y="41" width="1" height="1" fill="#152627" /><rect x="10" y="41" width="1" height="1" fill="#152627" /><rect x="11" y="41" width="1" height="1" fill="#152627" /><rect x="12" y="41" width="1" height="1" fill="#152627" /><rect x="15" y="41" width="1" height="1" fill="#152627" /><rect x="17" y="41" width="1" height="1" fill="#152627" /><rect x="18" y="41" width="1" height="1" fill="#152627" /><rect x="20" y="41" width="1" height="1" fill="#152627" /><rect x="21" y="41" width="1" height="1" fill="#152627" /><rect x="22" y="41" width="1" height="1" fill="#152627" /><rect x="23" y="41" width="1" height="1" fill="#152627" /><rect x="24" y="41" width="1" height="1" fill="#152627" /><rect x="25" y="41" width="1" height="1" fill="#152627" /><rect x="28" y="41" width="1" height="1" fill="#152627" /><rect x="29" y="41" width="1" height="1" fill="#152627" /><rect x="32" y="41" width="1" height="1" fill="#152627" /><rect x="33" y="41" width="1" height="1" fill="#152627" /><rect x="34" y="41" width="1" height="1" fill="#152627" /><rect x="35" y="41" width="1" height="1" fill="#152627" /><rect x="36" y="41" width="1" height="1" fill="#152627" /><rect x="37" y="41" width="1" height="1" fill="#152627" /><rect x="38" y="41" width="1" height="1" fill="#152627" /><rect x="39" y="41" width="1" height="1" fill="#152627" /><rect x="40" y="41" width="1" height="1" fill="#152627" /><rect x="41" y="41" width="1" height="1" fill="#152627" /><rect x="42" y="41" width="1" height="1" fill="#152627" /><rect x="43" y="41" width="1" height="1" fill="#152627" /><rect x="1" y="42" width="1" height="1" fill="#152627" /><rect x="3" y="42" width="1" height="1" fill="#152627" /><rect x="4" y="42" width="1" height="1" fill="#152627" /><rect x="5" y="42" width="1" height="1" fill="#152627" /><rect x="7" y="42" width="1" height="1" fill="#152627" /><rect x="9" y="42" width="1" height="1" fill="#152627" /><rect x="10" y="42" width="1" height="1" fill="#152627" /><rect x="12" y="42" width="1" height="1" fill="#152627" /><rect x="14" y="42" width="1" height="1" fill="#152627" /><rect x="15" y="42" width="1" height="1" fill="#152627" /><rect x="17" y="42" width="1" height="1" fill="#152627" /><rect x="19" y="42" width="1" height="1" fill="#152627" /><rect x="20" y="42" width="1" height="1" fill="#152627" /><rect x="22" y="42" width="1" height="1" fill="#152627" /><rect x="23" y="42" width="1" height="1" fill="#152627" /><rect x="24" y="42" width="1" height="1" fill="#152627" /><rect x="25" y="42" width="1" height="1" fill="#152627" /><rect x="27" y="42" width="1" height="1" fill="#152627" /><rect x="28" y="42" width="1" height="1" fill="#152627" /><rect x="30" y="42" width="1" height="1" fill="#152627" /><rect x="31" y="42" width="1" height="1" fill="#152627" /><rect x="32" y="42" width="1" height="1" fill="#152627" /><rect x="34" y="42" width="1" height="1" fill="#152627" /><rect x="35" y="42" width="1" height="1" fill="#152627" /><rect x="37" y="42" width="1" height="1" fill="#152627" /><rect x="38" y="42" width="1" height="1" fill="#152627" /><rect x="40" y="42" width="1" height="1" fill="#152627" /><rect x="45" y="42" width="1" height="1" fill="#152627" /><rect x="1" y="43" width="1" height="1" fill="#152627" /><rect x="3" y="43" width="1" height="1" fill="#152627" /><rect x="4" y="43" width="1" height="1" fill="#152627" /><rect x="5" y="43" width="1" height="1" fill="#152627" /><rect x="7" y="43" width="1" height="1" fill="#152627" /><rect x="9" y="43" width="1" height="1" fill="#152627" /><rect x="10" y="43" width="1" height="1" fill="#152627" /><rect x="14" y="43" width="1" height="1" fill="#152627" /><rect x="16" y="43" width="1" height="1" fill="#152627" /><rect x="19" y="43" width="1" height="1" fill="#152627" /><rect x="22" y="43" width="1" height="1" fill="#152627" /><rect x="23" y="43" width="1" height="1" fill="#152627" /><rect x="24" y="43" width="1" height="1" fill="#152627" /><rect x="25" y="43" width="1" height="1" fill="#152627" /><rect x="26" y="43" width="1" height="1" fill="#152627" /><rect x="28" y="43" width="1" height="1" fill="#152627" /><rect x="29" y="43" width="1" height="1" fill="#152627" /><rect x="34" y="43" width="1" height="1" fill="#152627" /><rect x="35" y="43" width="1" height="1" fill="#152627" /><rect x="36" y="43" width="1" height="1" fill="#152627" /><rect x="37" y="43" width="1" height="1" fill="#152627" /><rect x="38" y="43" width="1" height="1" fill="#152627" /><rect x="39" y="43" width="1" height="1" fill="#152627" /><rect x="1" y="44" width="1" height="1" fill="#152627" /><rect x="7" y="44" width="1" height="1" fill="#152627" /><rect x="10" y="44" width="1" height="1" fill="#152627" /><rect x="14" y="44" width="1" height="1" fill="#152627" /><rect x="15" y="44" width="1" height="1" fill="#152627" /><rect x="17" y="44" width="1" height="1" fill="#152627" /><rect x="18" y="44" width="1" height="1" fill="#152627" /><rect x="20" y="44" width="1" height="1" fill="#152627" /><rect x="21" y="44" width="1" height="1" fill="#152627" /><rect x="22" y="44" width="1" height="1" fill="#152627" /><rect x="26" y="44" width="1" height="1" fill="#152627" /><rect x="29" y="44" width="1" height="1" fill="#152627" /><rect x="30" y="44" width="1" height="1" fill="#152627" /><rect x="31" y="44" width="1" height="1" fill="#152627" /><rect x="32" y="44" width="1" height="1" fill="#152627" /><rect x="36" y="44" width="1" height="1" fill="#152627" /><rect x="39" y="44" width="1" height="1" fill="#152627" /><rect x="45" y="44" width="1" height="1" fill="#152627" /><rect x="1" y="45" width="1" height="1" fill="#152627" /><rect x="2" y="45" width="1" height="1" fill="#152627" /><rect x="3" y="45" width="1" height="1" fill="#152627" /><rect x="4" y="45" width="1" height="1" fill="#152627" /><rect x="5" y="45" width="1" height="1" fill="#152627" /><rect x="6" y="45" width="1" height="1" fill="#152627" /><rect x="7" y="45" width="1" height="1" fill="#152627" /><rect x="10" y="45" width="1" height="1" fill="#152627" /><rect x="11" y="45" width="1" height="1" fill="#152627" /><rect x="12" y="45" width="1" height="1" fill="#152627" /><rect x="13" y="45" width="1" height="1" fill="#152627" /><rect x="14" y="45" width="1" height="1" fill="#152627" /><rect x="16" y="45" width="1" height="1" fill="#152627" /><rect x="18" y="45" width="1" height="1" fill="#152627" /><rect x="20" y="45" width="1" height="1" fill="#152627" /><rect x="21" y="45" width="1" height="1" fill="#152627" /><rect x="22" y="45" width="1" height="1" fill="#152627" /><rect x="23" y="45" width="1" height="1" fill="#152627" /><rect x="24" y="45" width="1" height="1" fill="#152627" /><rect x="27" y="45" width="1" height="1" fill="#152627" /><rect x="28" y="45" width="1" height="1" fill="#152627" /><rect x="30" y="45" width="1" height="1" fill="#152627" /><rect x="31" y="45" width="1" height="1" fill="#152627" /><rect x="34" y="45" width="1" height="1" fill="#152627" /><rect x="35" y="45" width="1" height="1" fill="#152627" /><rect x="36" y="45" width="1" height="1" fill="#152627" /><rect x="37" y="45" width="1" height="1" fill="#152627" /><rect x="39" y="45" width="1" height="1" fill="#152627" /><rect x="40" y="45" width="1" height="1" fill="#152627" /><rect x="43" y="45" width="1" height="1" fill="#152627" /></svg>
+          </div>
+          <div class="app-qr-label" id="qr-label">امسح بكاميرا الايفون لفتح App Store</div>
+          <div class="app-qr-sublabel" id="qr-sublabel">يفتح في متجر دولتك وحسابك تلقائيا</div>
+        </div>
+
+        <div class="app-store-badges">
+          <a href="https://apps.apple.com/app/id6788142781" class="store-badge-btn" id="badge-apple" target="_blank" rel="noopener noreferrer">
+            <span class="store-badge-icon">🍏</span>
+            <span class="store-badge-text">
+              <span class="store-badge-sub">تحميل من</span>
+              <span class="store-badge-main">App Store</span>
+            </span>
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.alhimmah.app" class="store-badge-btn" id="badge-google" target="_blank" rel="noopener noreferrer">
+            <span class="store-badge-icon">▶️</span>
+            <span class="store-badge-text">
+              <span class="store-badge-sub">تحميل من</span>
+              <span class="store-badge-main">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نافذة المعاينة التفاعلية -->
+  <div id="preview-modal" class="modal-overlay" onclick="closePreview(event)">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-header-title">
+          <span id="modal-icon">🌅</span>
+          <span id="modal-title-text">الروتين والانضباط اليومي</span>
+        </div>
+        <button class="modal-close" onclick="closePreview()" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-tabs" id="modal-tabs-list">
+        <!-- يتم ملء الأزرار عبر JS -->
+      </div>
+
+      <div class="modal-card">
+        <span class="modal-card-tag" id="modal-card-tag">إنتاجية</span>
+        <h4 class="modal-card-title" id="modal-card-title">الروتين والانضباط اليومي</h4>
+        <p class="modal-card-desc" id="modal-card-desc"></p>
+        <div class="modal-highlights">
+          <div>✨ تجربة محلية فائقة السرعة بدون نت</div>
+          <div>🔒 بياناتك آمنة على جهازك بخصوصية 100%</div>
+          <div>⚡ نقاط وأوسمة ومستويات تشعل حماسك</div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a href="#download" class="landing-hero-primary-btn" style="padding: 10px 22px; font-size: 0.92rem;" onclick="closePreview()">
+          📱 حمل التطبيق وجربها الآن
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">✅ تم نسخ رابط المشاركة!</div>
+
+  <!-- تذييل الصفحة -->
+  <footer class="landing-footer">
+    <div class="landing-footer-top">
+      <div class="landing-footer-brand">
+        <img src="logo.png" alt="الهمة" class="landing-footer-logo">
+        <span>الهمة — Al-Himmah</span>
+      </div>
+      <div class="landing-footer-links">
+        <a href="#features">أركان التطبيق</a>
+        <a href="#download">تحميل التطبيق</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="data-deletion.html">حذف البيانات</a>
+        <a href="support.html">الدعم الفني</a>
+      </div>
+    </div>
+    <div class="landing-footer-bottom">
+      <div>جميع الحقوق محفوظة © تطبيق الهمة 2026</div>
+      <div class="landing-footer-slogan">الهمة حتى القمة 🏔️</div>
+    </div>
+  </footer>
+
+  <script>
+    const PILLARS_DATA = [
+      {
+        icon: '🌅',
+        title: 'الروتين والانضباط اليومي',
+        desc: 'صمم روتين الصباح والمساء، ابنِ سلاسل التزام ما تنكسر، وقفل حصيلة يومك بنقاط فوز حقيقية.',
+        tag: 'إنتاجية'
+      },
+      {
+        icon: '📖',
+        title: 'الورد والقرآن الكريم',
+        desc: 'مصحف نصي كامل بدون نت، تقويم الختمات الذكي، حساب دقائق التلاوة، مواقيت الصلاة، وبنك الأذكار والأدعية.',
+        tag: 'طاعة وعبادة'
+      },
+      {
+        icon: '🏃‍♂️',
+        title: 'الصحة والرياضة والميزان',
+        desc: 'كابتن التمارين الذكي، تصميم جدول تمارينك الخاص، تتبع شرب الماء، خطوات المشي وحرق السعرات، وسجل الوزن ومتابعة النوم.',
+        tag: 'صحة ونشاط'
+      },
+      {
+        icon: '🍳',
+        title: 'المطبخ والوجبات والتغذية',
+        desc: 'مصمم الوجبات الذكي، جدول أكلات الأسبوع، وصفات الهمة مع مؤقت الطبخ التفاعلي، وقائمة مقاضي التسوق الذكية.',
+        tag: 'أكل ومطبخ'
+      },
+      {
+        icon: '🎮',
+        title: 'الألعاب والتحديات التراثية',
+        desc: 'سلم الهمة التراثي، قافلة الهمة، الكلمات وحروف الهمة المبعثرة، وتحديات يومية تشحذ ذهنك وتكافئك بريالات همة.',
+        tag: 'شحذ الذهن'
+      },
+      {
+        icon: '👶',
+        title: 'عالم الأطفال وبراعم لينا',
+        desc: 'واجهة مستقلة وممتعة للأطفال، مهام يومية تناسب أعمارهم، أذكار الصغار وقصص النوم، حصالة التوفير، وبوابة أمان للأهل.',
+        tag: 'عالم الصغار'
+      },
+      {
+        icon: '🤖',
+        title: 'المدرب سعود AI',
+        desc: 'مستشارك وخويك الذكي بلهجة سعودية، يحلل أداءك الأسبوعي، يعالج التسويف، ويصمم لك خطط وجداول تناسب يومك.',
+        tag: 'ذكاء اصطناعي'
+      },
+      {
+        icon: '💰',
+        title: 'المالية وبنك الهمة',
+        desc: 'تتبع المصاريف والميزانية الشهرية، حصالة الأهداف المالية، حاسبة قطة المصاريف والطلعات، ومكافآت ريالات الهمة.',
+        tag: 'مالية وادخار'
+      },
+      {
+        icon: '🎓',
+        title: 'طالب همة والمذاكرة',
+        desc: 'حاسبة المعدل الفصلي والتراكمي بالساعات المعتمدة، متابعة المواد والواجبات، مؤقت بومودورو للتركيز، ومكتبة تلخيص الكتب.',
+        tag: 'دراسة وتفوق'
+      },
+      {
+        icon: '🏛️',
+        title: 'المجلس وديوان الهمة',
+        desc: 'منصة تتويج إنجازاتك، قصائد ديوان الهمة التحفيزية، شعلة الموقد النجدي، ومتحف أوسمتك الـ 24 لتوثيق كل خطوة لقمتك.',
+        tag: 'فخر وإنجاز'
+      }
+    ];
+
+    let currentTab = 0;
+
+    function switchStore(store) {
+      const appleQr = document.getElementById('qr-container-apple');
+      const googleQr = document.getElementById('qr-container-google');
+      const tabApple = document.getElementById('tab-apple');
+      const tabGoogle = document.getElementById('tab-google');
+      const label = document.getElementById('qr-label');
+      const sublabel = document.getElementById('qr-sublabel');
+
+      if (store === 'apple') {
+        appleQr.style.display = 'block';
+        googleQr.style.display = 'none';
+        tabApple.classList.add('active');
+        tabGoogle.classList.remove('active');
+        label.textContent = 'امسح بكاميرا الايفون لفتح App Store';
+        sublabel.textContent = 'يفتح في متجر دولتك وحسابك تلقائيا';
+      } else {
+        appleQr.style.display = 'none';
+        googleQr.style.display = 'block';
+        tabApple.classList.remove('active');
+        tabGoogle.classList.add('active');
+        label.textContent = 'امسح بكاميرا الجوال لفتح Google Play';
+        sublabel.textContent = 'تحميل مباشر وسريع من متجر بلاي';
+      }
+    }
+
+    function renderModalTabs() {
+      const list = document.getElementById('modal-tabs-list');
+      list.innerHTML = '';
+      PILLARS_DATA.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'modal-tab' + (idx === currentTab ? ' active' : '');
+        btn.innerHTML = '<span>' + p.icon + '</span><span>' + p.tag + '</span>';
+        btn.onclick = () => selectTab(idx);
+        list.appendChild(btn);
+      });
+    }
+
+    function selectTab(idx) {
+      currentTab = idx;
+      const p = PILLARS_DATA[idx];
+      document.getElementById('modal-icon').textContent = p.icon;
+      document.getElementById('modal-title-text').textContent = p.title;
+      document.getElementById('modal-card-tag').textContent = p.tag;
+      document.getElementById('modal-card-title').textContent = p.title;
+      document.getElementById('modal-card-desc').textContent = p.desc;
+      renderModalTabs();
+    }
+
+    function openPreview(idx) {
+      selectTab(idx || 0);
+      document.getElementById('preview-modal').classList.add('open');
+    }
+
+    function closePreview() {
+      document.getElementById('preview-modal').classList.remove('open');
+    }
+
+    async function shareApp() {
+      const url = window.location.href.split('#')[0];
+      const text = '🏔️ تطبيق الهمة — رفيقك اليومي للإنتاجية والالتزام والتطوير الذاتي. نظم يومك وعاداتك في مكان واحد!';
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'تطبيق الهمة', text: text, url: url });
+          return;
+        } catch (e) {}
+      }
+      try {
+        await navigator.clipboard.writeText(text + '\n' + url);
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      } catch (e) {}
+    }
+
+    renderModalTabs();
+  </script>
 </body>
 </html>
